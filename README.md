@@ -1,6 +1,6 @@
-# BackLog
+# 🎮 BackLog
 
-Aplicação web para catalogar jogos, registrar sessões em um diário cronológico, organizar listas personalizadas e compartilhar avaliações. Funciona direto no navegador sem login, salvando dados no `localStorage`, e oferece sincronização na nuvem e recursos de comunidade opcionais via Supabase.
+BackLog é uma aplicação web completa para catalogar jogos, assistir a trailers oficiais, registrar datas e impressões em um diário cronológico, organizar listas com formato *Glass Folder* e interagir com uma comunidade gamer. Funciona direto no navegador sem login (com armazenamento local no `localStorage`), com suporte a sincronização na nuvem e recursos sociais via Supabase.
 
 [![GitHub](https://img.shields.io/badge/GitHub-gabriellcs7%2FBackLog-181717?logo=github&logoColor=white)](https://github.com/gabriellcs7/BackLog)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6%2B-yellow?logo=javascript&logoColor=black)
@@ -19,54 +19,73 @@ Aplicação web para catalogar jogos, registrar sessões em um diário cronológ
 
 O projeto opera em dois modos:
 
-1. **Modo local (offline):** Abra a aplicação no navegador e use imediatamente. Perfil, quatro jogos favoritos, listas (livres ou ranqueadas), avaliações e diário ficam salvos no `localStorage`. Os dados do perfil ficam na sua máquina e nenhuma conta é exigida. As notícias automáticas precisam de conexão e do servidor local do BackLog.
-2. **Modo conectado (Supabase):** Ao preencher as chaves do Supabase no arquivo `js/config.js`, a aplicação ativa autenticação por e-mail, sincronização na nuvem, upload de fotos e banners de perfil, distribuição comunitária de notas, feed social de seguidos, central de atividades e busca de jogadores.
+1. **Modo local (offline por padrão):** Abra a aplicação no navegador e use imediatamente. Perfil, Top 4 de favoritos, listas ranqueadas ou livres, avaliações com meio ponto, diário cronológico e preferências ficam salvos no `localStorage`. Nenhum dado sai da sua máquina e nenhuma conta é exigida.
+2. **Modo conectado (com Supabase):** Ao preencher as credenciais no arquivo `js/config.js`, a aplicação ativa autenticação por e-mail, sincronização em tempo real na nuvem, upload de fotos e banners de perfil, distribuição comunitária de notas, feed social de seguidos, central de atividades e busca de jogadores.
 
 ---
 
-## Recursos principais
+## Novidades e Destaques Recentes
 
-- Catálogo com 100 jogos detalhados com capas, banners panorâmicos, logos transparentes e metadados de franquia, estúdio, plataformas e ambientação.
-- Navegação em perspectiva tridimensional pelos jogos em destaque (`js/game-tunnel.js`), acionada pela rolagem suave, cursor ou teclado.
-- Linha do tempo interativa na página inicial demonstrando a interface mobile (`js/cinematic-backlog.js`).
-- Mais de 440 biografias de personagens em 90 jogos com retratos dedicados (`imagens/personagens/`) e sinopses sem spoilers (`js/data/game-characters.js`).
-- Notícias oficiais atualizadas automaticamente a cada dez minutos, com cache e imagens das matérias (`docs/noticias.md`), usando o servidor Python local sem bibliotecas adicionais.
-- Controle de movimento e acessibilidade (`js/presentation-motion.js`) com modos `auto`, `full` e `reduced`.
-- Histograma de avaliações comunitárias de 0.5 a 5.0 estrelas na página de cada jogo e no perfil (`view/js/game-ratings.js`).
-- Listas ranqueadas e temáticas (`docs/ranked-lists.md`) com suporte a reordenação por teclado ou arrastar e soltar.
-- Perfil com banner personalizável vinculado a qualquer jogo do catálogo, seleção de plataforma principal (PC, PlayStation, Xbox, Nintendo), localização e link externo.
-- Vitrine de quatro jogos favoritos no perfil com suporte a arrastar e soltar ou reordenação por teclado.
-- Barra de busca global com atalho `/` que localiza títulos, franquias e perfis de usuários.
-- Discover com capas arrastáveis para descobrir jogos e adicioná-los à lista de desejos, com opção de desfazer.
-- Rodapé com páginas Sobre, Ajuda e Créditos e links do autor ([detalhes](docs/components/tools-discover-footer.md)).
+- **Catálogo Expandido (100 Jogos em 30 Coleções):** Acervo curado com capas verticais em alta definição, banners panorâmicos, logos transparentes e metadados completos de franquia, estúdio, plataformas e ambientação.
+- **Trailers Oficiais Verificados:** Todos os 100 jogos contam com trailers oficiais do YouTube catalogados, executados diretamente em um modal cinematográfico integrado.
+- **Galeria de Screenshots com Zoom & Pan:** Visualizador de imagens em tela cheia com créditos, transições fluidas (*liquid transitions*) e suporte a gestos de toque/swipe no mobile.
+- **Túnel 3D em Perspectiva (`js/game-tunnel.js`):** Navegação imersiva em perspectiva tridimensional pelos títulos em destaque, acionada pela rolagem suave da página, com inclinação interativa pelo cursor e atalhos de teclado.
+- **Listas em "Glass Folder" com Anel de Progresso:** Cartões translúcidos com efeito de vidro, acompanhados de anéis de progresso que calculam a porcentagem e contagem de títulos concluídos da lista.
+- **Multi-seleção com Chips Removíveis:** O catálogo permite combinar múltiplos gêneros, status de coleção e ordenações simultâneas através de chips interativos.
+- **Barra de Ações para Listas:** Ferramentas de edição rápida, compartilhamento, cópia de link direto e exportação de dados em JSON.
+- **Distribuição Gráfica de Avaliações:** Histograma de notas comunitárias de 0.5 a 5.0 estrelas na página de cada jogo e no perfil, acompanhado de estatísticas compactas.
+- **Painel de Estatísticas Anuais (`view/statistics.html`):** Gráfico radar acessível com a distribuição dos gêneros mais jogados ao longo do ano.
+- **Central de Configurações Bilíngue (`view/settings.html`):** Alternador de idioma reversível (Inglês / Português), atalhos de teclado pesquisáveis e exportação de backup pessoal.
+- **Efeitos de Iluminação Specular & Shaders:** Efeito *rim light* que acompanha o cursor nos botões principais e sino de notificações, linhas douradas fluidas (*Background Paths*) e partículas animadas de corações e faíscas ao curtir e salvar resenhas.
+- **Dock de Navegação Mobile:** Barra de navegação inferior animada otimizada para dispositivos móveis com acesso rápido a todas as seções.
+- **Página Sobre Interativa (`view/about.html`):** Comparativo visual antes e depois (versão original vs versão atual), sticker com efeito *peel* interativo e badge do criador.
 
 ---
 
-## Estrutura da aplicação
+## Funcionalidades Principais
 
-### Catálogo e coleções (`view/pagina_jogos.html`)
-Filtros combinados por status da coleção, ordenação (Destaques, A-Z, Z-A) e 10 gêneros (`Action`, `Adventure`, `Fighting`, `Horror`, `MOBA`, `RPG`, `Sandbox`, `Shooter`, `Sports`, `Survival`). Acompanha seis status: `Played` (Jogado), `Playing` (Jogando), `Completed` (Zerado), `Platinum` (Platinado), `Dropped` (Dropado) e `Want to play` (Quero jogar).
+### 1. Catálogo e Coleções (`view/pagina_jogos.html`)
+- **Filtros Combinados:** Status da coleção, ordenação (Destaques, A-Z, Z-A) e 10 gêneros (`Action`, `Adventure`, `Fighting`, `Horror`, `MOBA`, `RPG`, `Sandbox`, `Shooter`, `Sports`, `Survival`).
+- **6 Status de Coleção:** `Played` (Jogado), `Playing` (Jogando), `Completed` (Zerado), `Platinum` (Platinado), `Dropped` (Dropado) e `Want to play` (Quero jogar).
+- **Cartões com Efeito Parallax:** Profundidade de camada ao rolar a página e marcação rápida de status sem sair do catálogo.
 
-### Página do jogo (`view/game.html`)
-Cabeçalho panorâmico com logo oficial, distribuição de notas da comunidade, carrossel de personagens com retratos, sinopse, plataformas e resenhas públicas de outros jogadores. Permite alterar o status na coleção e abrir o editor de resenhas.
+### 2. Página do Jogo (`view/game.html`)
+- **Trailers do YouTube:** Reprodução integrada com fechamento rápido e fallback direto.
+- **Banner Panorâmico & Logo Oficial:** Cabeçalho cinematográfico contextual com posição customizada para mobile e desktop.
+- **Distribuição de Notas Comunitárias:** Gráfico de frequência por estrelas (degraus de 0.5 em 0.5) e cálculo da nota média.
+- **Elenco e Personagens:** Carrossel de personagens com mais de 350 retratos oficiais e biografias neutras sem spoilers.
+- **Avaliações com Meio Ponto:** Editor de resenhas com notas de 0.5 a 5.0 estrelas e opção de favoritar com coração pessoal.
 
-### Diário de jogos (`view/diary.html`)
-Registro das sessões por data em ordem cronológica decrescente. Inclui filtro por mês e ano, busca textual e opção de alterar a data de cada registro sem modificar o texto da resenha.
+### 3. Diário de Jogos (`view/diary.html`)
+- **Linha do Tempo Cronológica:** Registro das sessões por data, ordenadas da mais recente para a mais antiga.
+- **Filtro por Ano:** Navegação rápida pelos anos em que você jogou.
+- **Metadados:** Exibe capa, nota concedida, texto de resenha e plataforma utilizada.
 
-### Perfil e recursos sociais (`view/profile.html`)
-Métricas automáticas (*Games logged*, *Played in [ano]*, número de listas públicas e privadas), vitrine de quatro favoritos, listas do usuário, atividade recente e lista de desejos. Na versão conectada ao Supabase, exibe contadores de conexões, feed de seguidos e suporte a upload de foto de perfil.
+### 4. Perfil e Recursos Sociais (`view/profile.html`)
+- **Estatísticas Automáticas:** Métricas de *Games logged*, *Played in [ano]* e número de listas públicas/privadas.
+- **Top 4 Favoritos:** Vitrine de 4 jogos favoritos com suporte a busca de capas e reordenação por arrastar e soltar ou teclado.
+- **Banner Customizado:** Vincule qualquer jogo do acervo como cabeçalho panorâmico do seu perfil.
+- **Plataforma e Informações Pessoais:** Escolha sua plataforma principal (PC, PlayStation, Xbox, Nintendo, etc.), localização e website.
+- **Rede de Conexões:** Sistema de seguir/deixar de seguir com contadores de seguidores e seguindo, com modais paginados de 20 em 20 usuários.
+- **Atividade Recente:** Grade com os últimos 8 jogos marcados, avaliados ou concluídos (excluindo itens pendentes da wishlist).
+- **Upload de Foto de Perfil:** Seletor de imagem (JPG, PNG ou WebP de até 5 MB) com recorte central em 384×384 px.
 
-### Central de atividades (`view/activity.html`)
-Feed social com filtros por todas as atividades, personalizadas ou de quem você segue. Exibe novos seguidores, curtidas e comentários em resenhas.
+### 5. Central de Atividades (`view/activity.html`)
+- Feed social em tempo real com filtros *All activity*, *For you* e *Following*.
+- Linha do tempo agrupada por dia com notificações de novos seguidores, curtidas, comentários em resenhas e mudanças de status.
 
-### Página inicial (`index.html`)
-Apresentação do catálogo em perspectiva, atalhos para a coleção pessoal, resenhas recentes da comunidade, notícias de fontes oficiais e demonstração visual dos recursos.
+### 6. Página Inicial (`index.html`)
+- **Túnel 3D de Destaques:** Apresentação dinâmica da coleção central com perspectiva e física de amortecimento.
+- **Wall de Reviews em Três Colunas:** Murais responsivos com as resenhas mais curtidas da comunidade, com suporte a pausa no cursor e redução de movimento.
+- **From your people:** Feed com a última resenha escrita de cada perfil que você segue.
+- **Notícias Editoriais:** Resumos com fontes oficiais da indústria (PlayStation.Blog, Xbox Wire, etc.).
+- **Vitrine Mobile Cinematográfica:** Demonstração responsiva com iluminação interativa no smartphone virtual.
 
 ---
 
 ## Catálogo de Jogos (100 Títulos em 30 Coleções)
 
-O acervo reúne 100 jogos detalhados em `js/data/games.js`, todos com capas em `imagens/capas/catalogo/`, banners em `imagens/banners/` e logos em `imagens/logos/`:
+O acervo reúne 100 jogos catalogados em `js/games.js`, todos com capas em `imagens/capas/catalogo/`, banners em `imagens/banners/` e logos em `imagens/logos/`:
 
 | Franquia / Coleção | Qtd | Títulos Incluídos |
 | :--- | :---: | :--- |
@@ -107,41 +126,39 @@ O acervo reúne 100 jogos detalhados em `js/data/games.js`, todos com capas em `
 
 ```text
 BackLog/
-├── css/
-│   ├── cinematic-backlog.css  # Estilos da vitrine cinematográfica mobile
-│   ├── diary.css              # Estilos da página de diário
-│   ├── game-tunnel.css        # Efeito de túnel 3D com rolagem
+├── css/                       # Estilos globais, temas e efeitos visuais
+│   ├── cinematic-backlog.css  # Vitrine cinematográfica do smartphone
+│   ├── diary.css              # Página de diário de jogatina
+│   ├── game-tunnel.css        # Efeito de túnel 3D com rolagem natural
 │   ├── gaming-news.css        # Seção editorial de notícias
-│   ├── site.css               # Variáveis globais, tema e navegação
-│   ├── social.css             # Feeds comunitários, comentários e perfis
-│   └── style.css              # Estilos base da home e vitrines
-├── docs/
-│   ├── atividade.md           # Guia da central de atividades
-│   ├── catalogo/              # Documentações de cada franquia (24 arquivos)
-│   ├── diary.md               # Guia do diário de jogatina
-│   ├── local-preview.md       # Procedimentos de teste local
-│   ├── noticias.md            # Fontes e diretrizes editoriais de notícias
-│   ├── perfis-comunidade.md   # Fotos de perfil, seguidores e feeds
-│   ├── pesquisa-feeds.md      # Busca unificada e regras de feeds
-│   ├── ranked-lists.md        # Documentação técnica de listas ranqueadas
-│   ├── reviews.md             # Sistema de avaliações e comentários
-│   └── supabase.md            # Guia completo de configuração do banco
+│   ├── site.css               # Tema dark, botões speculares e navegação
+│   └── social.css             # Feeds sociais, modais e comentários
+├── docs/                      # Documentação técnica e arquitetura
+│   ├── atividade.md           # Central de atividades da comunidade
+│   ├── catalogo/              # Guias das 24 franquias principais
+│   ├── diary.md               # Especificação do diário cronológico
+│   ├── local-preview.md       # Procedimentos de visualização local
+│   ├── noticias.md            # Critérios editoriais das notícias
+│   ├── ranked-lists.md        # Especificação das listas ranqueadas
+│   ├── reviews.md             # Sistema de resenhas e meio ponto
+│   └── supabase.md            # Guia completo do banco de dados
 ├── imagens/
-│   ├── backlog-showcase-banner.png
+│   ├── backlog-showcase-banner.png # Banner visual da documentação
 │   ├── banners/               # 100 banners panorâmicos dos jogos
-│   ├── capas/catalogo/        # 100 capas verticais em alta definição
+│   ├── capas/catalogo/        # 100 capas verticais oficiais
+│   ├── galeria/               # Pastas de screenshots oficiais em alta resolução
 │   ├── logos/                 # 100 logos transparentes oficiais
-│   ├── noticias/              # Artes das matérias editoriais
-│   └── personagens/           # 371 retratos curados dos personagens
+│   ├── noticias/              # Imagens das matérias editoriais
+│   └── personagens/           # 354 retratos curados dos personagens
 ├── js/
-│   ├── account.js             # Sessão, login e sincronização de dados
-│   ├── catalog.js             # Busca, filtros e paginação do catálogo
+│   ├── account.js             # Sessão, autenticação e sincronização
+│   ├── catalog.js             # Lógica de filtros múltiplos e paginação
 │   ├── cinematic-backlog.js   # Animação interativa do smartphone e iluminação
-│   ├── community.js           # Funções de social, seguir, likes e comentários
+│   ├── community.js           # Curtidas com partículas, seguidores e comentários
 │   ├── config.js              # Credenciais do Supabase (URL e anon key)
-│   ├── diary.js               # Lógica de registro cronológico do diário
-│   ├── game-characters.js     # Base de mais de 440 biografias de personagens
-│   ├── game-tunnel.js         # Mecânica matemática e render do túnel 3D
+│   ├── diary.js               # Gerenciador de entradas do diário
+│   ├── game-characters.js     # Base com mais de 440 biografias de personagens
+│   ├── game-tunnel.js         # Mecânica e renderização do túnel 3D
 │   ├── games.js               # Catálogo completo com os 100 jogos cadastrados
 │   ├── home.js                # Lógica da vitrine e feeds da página inicial
 │   ├── player-search.js       # Busca instantânea de usuários
@@ -149,28 +166,33 @@ BackLog/
 │   ├── reviews.js             # Criação e listagem de reviews com meio ponto
 │   ├── select-controls.js     # Menus dropdown com tema escuro e teclado
 │   ├── site.js                # Cabeçalho, avatar da conta e atalho de busca
-│   ├── ui.js                  # Modais, toasts e renderização de notas
-│   └── vendor/
-│       └── supabase.js        # Biblioteca cliente oficial do Supabase
-├── servidor.py                # Servidor local Python, notícias e cabeçalhos anti-cache
-├── news_feed.py               # Feeds oficiais, imagens e cache das notícias
+│   └── ui.js                  # Modais, toasts e renderização de notas
+├── servidor.py                # Servidor local Python com cabeçalhos anti-cache
 ├── supabase/
-│   ├── setup.sql              # Schema inicial para novos bancos
-│   └── migrations/            # 18 migrações SQL incrementais
-├── view/
+│   ├── setup.sql              # Schema inicial para bancos novos
+│   └── migrations/            # 19 migrações SQL incrementais
+├── view/                      # Telas da aplicação
+│   ├── about.html             # Sobre o projeto, criador e comparação interativa
 │   ├── activity.html          # Linha do tempo de atividades sociais
+│   ├── common-games.html      # Comparador de jogos em comum entre perfis
+│   ├── credits.html           # Créditos e atribuições de recursos
 │   ├── diary.html             # Diário cronológico de jogos
-│   ├── game.html              # Página do jogo com personagens e notas
-│   ├── list.html              # Visualização de lista pública ou privada
-│   ├── logged-games.html      # Jogos registrados pelo jogador
-│   ├── pagina_jogos.html      # Catálogo com filtros de status e gênero
+│   ├── discover.html          # Descoberta de novos títulos
+│   ├── game.html              # Página do jogo com trailers, galeria e notas
+│   ├── help.html              # Ajuda com FAQ expansível e feedback privado
+│   ├── list.html              # Visualização de listas em Glass Folder
+│   ├── logged-games.html      # Jogos registrados pelo usuário
+│   ├── pagina_jogos.html      # Catálogo com multi-filtros e busca
 │   ├── profile-lists.html     # Listas do usuário
 │   ├── profile-reviews.html   # Todas as reviews do perfil
 │   ├── profile.html           # Perfil com Top 4, banner, plataforma e métricas
 │   ├── review.html            # Resenha individual com discussão e likes
+│   ├── saga.html              # Visualização de jogos por saga
+│   ├── settings.html          # Configurações bilíngues (EN/PT-BR) e backup
+│   ├── statistics.html        # Gráfico radar anual de gêneros e estatísticas
 │   ├── want-to-play.html      # Lista de desejos (Wishlist)
-│   ├── write-review.html      # Formulário dedicado para escrever resenhas
-│   └── js/                    # 23 módulos específicos das páginas view
+│   ├── write-review.html      # Formulário de resenhas com barra Markdown
+│   └── js/                    # Controladores específicos de cada tela
 ├── index.html                 # Página inicial da plataforma
 └── README.md
 ```
@@ -179,11 +201,11 @@ BackLog/
 
 ## Como Executar Localmente
 
-Como a aplicação é construída com JavaScript e CSS puros, não requer `node_modules`, `npm install` ou processos de compilação.
+A aplicação é construída com JavaScript e CSS puros, dispensando `node_modules`, `npm install` ou processos de compilação.
 
 ### Pré-requisitos
 - Python 3.8 ou superior instalado.
-- Navegador moderno (Chrome, Edge, Firefox, Brave, Safari).
+- Navegador moderno (Chrome, Edge, Firefox, Brave ou Safari).
 
 ### Passo a Passo
 
@@ -201,7 +223,7 @@ Como a aplicação é construída com JavaScript e CSS puros, não requer `node_
    ```bash
    python servidor.py
    ```
-   > **Por que usar o `servidor.py`?** Ele oferece as notícias automáticas e envia cabeçalhos `Cache-Control: no-store, no-cache` para garantir que alterações em arquivos `.js`, `.css` e `.html` apareçam imediatamente na tela após salvar, sem travar no cache do navegador.
+   > **Por que usar o `servidor.py`?** Ele envia cabeçalhos `Cache-Control: no-store, no-cache` para garantir que alterações em arquivos `.js`, `.css` e `.html` apareçam imediatamente na tela após salvar, sem travar no cache do navegador.
 
 4. **Acesse pelo navegador:**
    - Página inicial: [http://localhost:8000](http://localhost:8000)
@@ -212,7 +234,7 @@ Como a aplicação é construída com JavaScript e CSS puros, não requer `node_
 
 ## Configuração do Supabase (Opcional)
 
-Para habilitar login, sincronização em múltiplos aparelhos, upload de foto, reviews públicas e central de atividades:
+Para habilitar login, sincronização em múltiplos aparelhos, upload de fotos e banners, reviews públicas e central de atividades:
 
 ### 1. Criar o Projeto no Supabase
 1. Crie uma conta gratuita em [supabase.com](https://supabase.com).
@@ -257,7 +279,7 @@ window.BACKLOG_CONFIG = {
 
 ## Como Cadastrar Novos Jogos
 
-Para incluir novos títulos no acervo, insira o objeto no array em `js/data/games.js`:
+Para incluir novos títulos no acervo, insira o objeto correspondente no array em `js/games.js`:
 
 ```javascript
 {
@@ -281,7 +303,7 @@ Para incluir novos títulos no acervo, insira o objeto no array em `js/data/game
 }
 ```
 
-Opcionalmente, adicione os personagens correspondentes em `js/data/game-characters.js`:
+Opcionalmente, adicione os personagens em `js/game-characters.js`:
 ```javascript
 "titulo-do-jogo": [
     ["Nome do Personagem", "identificador-do-retrato", "Descrição neutra sem spoilers da trama."]
@@ -292,12 +314,13 @@ Opcionalmente, adicione os personagens correspondentes em `js/data/game-characte
 
 ## Design System
 
-A interface adota tema escuro nativo focado em legibilidade e contraste, usando CSS Custom Properties:
+A interface adota tema escuro nativo focado em imersão, contraste e performance:
 
 - **Fundo Principal:** `#0d0e0d` (Dark Onyx)
 - **Superfícies de Cartão:** `#131413` com bordas sutis `#202220`
-- **Destaque Primário:** `#f3b72c` (Amarelo Dourado para foco, ratings e seleções ativas)
-- **Tipografia:** Família do sistema operacional (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`)
+- **Destaque Primário:** `#f3b72c` / `#ffd21f` (Amarelo Dourado para foco, ratings e seleções ativas)
+- **Efeitos Specular:** Iluminação de borda suave que acompanha o cursor do mouse em botões e badges
+- **Tipografia:** Família nativa do sistema operacional (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`)
 - **Estilização de Elementos Nativos:** Menus `<select>` customizados com aparência consistente e foco estável durante a rolagem.
 
 ---

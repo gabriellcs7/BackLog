@@ -1,6 +1,6 @@
 # 🎮 BackLog
 
-BackLog é uma aplicação web completa para catalogar jogos, assistir a trailers oficiais, registrar datas e impressões em um diário cronológico, organizar listas com formato *Glass Folder* e interagir com uma comunidade gamer. Funciona direto no navegador sem login (com armazenamento local no `localStorage`), com suporte a sincronização na nuvem e recursos sociais via Supabase.
+BackLog é uma aplicação web completa para catalogar jogos, assistir a trailers oficiais, registrar datas e impressões em um diário cronológico, organizar listas personalizadas e interagir com uma comunidade gamer. Funciona direto no navegador sem login (com armazenamento local no `localStorage`), com suporte a sincronização na nuvem e recursos sociais via Supabase.
 
 [![GitHub](https://img.shields.io/badge/GitHub-gabriellcs7%2FBackLog-181717?logo=github&logoColor=white)](https://github.com/gabriellcs7/BackLog)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6%2B-yellow?logo=javascript&logoColor=black)
@@ -29,16 +29,16 @@ O projeto opera em dois modos:
 - **Catálogo Expandido (100 Jogos em 30 Coleções):** Acervo curado com capas verticais em alta definição, banners panorâmicos, logos transparentes e metadados completos de franquia, estúdio, plataformas e ambientação.
 - **Trailers Oficiais Verificados:** Todos os 100 jogos contam com trailers oficiais do YouTube catalogados, executados diretamente em um modal cinematográfico integrado.
 - **Galeria de Screenshots com Zoom & Pan:** Visualizador de imagens em tela cheia com créditos, transições fluidas (*liquid transitions*) e suporte a gestos de toque/swipe no mobile.
-- **Túnel 3D em Perspectiva (`js/game-tunnel.js`):** Navegação imersiva em perspectiva tridimensional pelos títulos em destaque, acionada pela rolagem suave da página, com inclinação interativa pelo cursor e atalhos de teclado.
-- **Listas em "Glass Folder" com Anel de Progresso:** Cartões translúcidos com efeito de vidro, acompanhados de anéis de progresso que calculam a porcentagem e contagem de títulos concluídos da lista.
+- **Prévia do catálogo:** Grade de capas reais com links diretos para cada jogo, sem capturar a rolagem da página.
+- **Listas com capas e progresso:** Prévias diretas das listas, com porcentagem e contagem dos jogos registrados.
 - **Multi-seleção com Chips Removíveis:** O catálogo permite combinar múltiplos gêneros, status de coleção e ordenações simultâneas através de chips interativos.
 - **Barra de Ações para Listas:** Ferramentas de edição rápida, compartilhamento, cópia de link direto e exportação de dados em JSON.
 - **Distribuição Gráfica de Avaliações:** Histograma de notas comunitárias de 0.5 a 5.0 estrelas na página de cada jogo e no perfil, acompanhado de estatísticas compactas.
 - **Painel de Estatísticas Anuais (`view/statistics.html`):** Gráfico radar acessível com a distribuição dos gêneros mais jogados ao longo do ano.
 - **Central de Configurações Bilíngue (`view/settings.html`):** Alternador de idioma reversível (Inglês / Português), atalhos de teclado pesquisáveis e exportação de backup pessoal.
-- **Efeitos de Iluminação Specular & Shaders:** Efeito *rim light* que acompanha o cursor nos botões principais e sino de notificações, linhas douradas fluidas (*Background Paths*) e partículas animadas de corações e faíscas ao curtir e salvar resenhas.
+- **Transições da interface:** Feedback discreto em menus, abas e salvamentos, com preferência de movimento reduzido.
 - **Dock de Navegação Mobile:** Barra de navegação inferior animada otimizada para dispositivos móveis com acesso rápido a todas as seções.
-- **Página Sobre Interativa (`view/about.html`):** Comparativo visual antes e depois (versão original vs versão atual), sticker com efeito *peel* interativo e badge do criador.
+- **Página Sobre (`view/about.html`):** Comparativo da interface, história do projeto e foto do criador.
 
 ---
 
@@ -75,7 +75,7 @@ O projeto opera em dois modos:
 - Linha do tempo agrupada por dia com notificações de novos seguidores, curtidas, comentários em resenhas e mudanças de status.
 
 ### 6. Página Inicial (`index.html`)
-- **Túnel 3D de Destaques:** Apresentação dinâmica da coleção central com perspectiva e física de amortecimento.
+- **Destaques do catálogo:** Capas em uma grade estática, acessíveis por mouse, toque e teclado.
 - **Wall de Reviews em Três Colunas:** Murais responsivos com as resenhas mais curtidas da comunidade, com suporte a pausa no cursor e redução de movimento.
 - **From your people:** Feed com a última resenha escrita de cada perfil que você segue.
 - **Notícias Editoriais:** Resumos com fontes oficiais da indústria (PlayStation.Blog, Xbox Wire, etc.).
@@ -129,9 +129,9 @@ BackLog/
 ├── css/                       # Estilos globais, temas e efeitos visuais
 │   ├── cinematic-backlog.css  # Vitrine cinematográfica do smartphone
 │   ├── diary.css              # Página de diário de jogatina
-│   ├── game-tunnel.css        # Efeito de túnel 3D com rolagem natural
+│   ├── game-tunnel.css        # Prévia estática do catálogo
 │   ├── gaming-news.css        # Seção editorial de notícias
-│   ├── site.css               # Tema dark, botões speculares e navegação
+│   ├── site.css               # Tema escuro, controles e navegação
 │   └── social.css             # Feeds sociais, modais e comentários
 ├── docs/                      # Documentação técnica e arquitetura
 │   ├── atividade.md           # Central de atividades da comunidade
@@ -158,7 +158,6 @@ BackLog/
 │   ├── config.js              # Credenciais do Supabase (URL e anon key)
 │   ├── diary.js               # Gerenciador de entradas do diário
 │   ├── game-characters.js     # Base com mais de 440 biografias de personagens
-│   ├── game-tunnel.js         # Mecânica e renderização do túnel 3D
 │   ├── games.js               # Catálogo completo com os 100 jogos cadastrados
 │   ├── home.js                # Lógica da vitrine e feeds da página inicial
 │   ├── player-search.js       # Busca instantânea de usuários
@@ -180,7 +179,7 @@ BackLog/
 │   ├── discover.html          # Descoberta de novos títulos
 │   ├── game.html              # Página do jogo com trailers, galeria e notas
 │   ├── help.html              # Ajuda com FAQ expansível e feedback privado
-│   ├── list.html              # Visualização de listas em Glass Folder
+│   ├── list.html              # Visualização de listas com capas
 │   ├── logged-games.html      # Jogos registrados pelo usuário
 │   ├── pagina_jogos.html      # Catálogo com multi-filtros e busca
 │   ├── profile-lists.html     # Listas do usuário
@@ -269,7 +268,6 @@ window.BACKLOG_CONFIG = {
 | `/` | Qualquer página | Foca instantaneamente na barra de pesquisa superior |
 | `Esc` | Qualquer página | Fecha modais, limpa a busca ou encerra menus abertos |
 | `Enter` | Na busca | Executa a busca filtrada no catálogo |
-| `Home` / `End` | No Túnel 3D | Avança ou retorna aos extremos da sequência de jogos |
 | `Espaço` / `Enter` | Menus Dropdown | Abre o menu e confirma o item selecionado |
 | `Setas Cima / Baixo` | Menus Dropdown | Navega entre as opções sem perder o foco na rolagem |
 | `Arrastar / Soltar` | Top 4 Favoritos | Reordena a posição das capas no perfil |
@@ -319,7 +317,7 @@ A interface adota tema escuro nativo focado em imersão, contraste e performance
 - **Fundo Principal:** `#0d0e0d` (Dark Onyx)
 - **Superfícies de Cartão:** `#131413` com bordas sutis `#202220`
 - **Destaque Primário:** `#f3b72c` / `#ffd21f` (Amarelo Dourado para foco, ratings e seleções ativas)
-- **Efeitos Specular:** Iluminação de borda suave que acompanha o cursor do mouse em botões e badges
+- **Foco e estados:** Indicadores visíveis de seleção, status e navegação por teclado.
 - **Tipografia:** Família nativa do sistema operacional (`-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`)
 - **Estilização de Elementos Nativos:** Menus `<select>` customizados com aparência consistente e foco estável durante a rolagem.
 

@@ -280,12 +280,17 @@ h1 > span:not(.title-dot) {
     letter-spacing: -0.2px;
 }
 
-.about-section > p {
-    font-size: 13px;
+.about-section p {
+    font-size: 14px;
     line-height: 1.9;
     color: #adafa6;
     margin: 0 0 13px;
-    max-width: 720px;
+    max-width: 72ch;
+}
+
+.about-section > .expandable-text {
+    max-width: 72ch;
+    font-size: 14px;
 }
 
 .platforms {
@@ -658,8 +663,8 @@ h1 > span:not(.title-dot) {
         margin: 26px 0 24px;
     }
 
-    .about-section > p {
-        font-size: 12px;
+    .about-section p {
+        font-size: 14px;
         line-height: 1.9;
     }
 

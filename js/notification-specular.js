@@ -182,7 +182,7 @@
     }
     scan(document);
     wake();
-    import(new URL('components/specular-light.js?v=20261128-exact-3', base))
+    import(new URL('components/specular-light.js?v=20261130-restored-1', base))
         .then((value) => {
             api = value;
             renderer = api.createSpecularRenderer();

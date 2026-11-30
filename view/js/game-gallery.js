@@ -67,7 +67,7 @@
         const version = ++effectVersion;
         try {
             const { createGalleryMorph } = await (effectModule ||= import(
-                ui.href('js/components/gallery-morph.js?v=20261128-1')
+                ui.href('js/components/gallery-morph.js?v=20261130-restored-1')
             ));
             if (version !== effectVersion || motion.matches || !dialog.open) return;
             morph = createGalleryMorph(figure);

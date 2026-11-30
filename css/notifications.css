@@ -52,9 +52,14 @@
     overscroll-behavior: contain;
     border: 1px solid #ffffff26;
     border-radius: 16px;
-    background: linear-gradient(145deg, #24291e, #171c15);
+
     color: var(--text);
-    box-shadow: 0 20px 70px #000b;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .notifications-heading {
     display: flex;

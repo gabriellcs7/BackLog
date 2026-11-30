@@ -29,7 +29,12 @@
     overflow: hidden;
     border: 1px solid #a4b76632;
     border-radius: 22px;
-    background: radial-gradient(ellipse at 50% 45%, #48562a66, transparent 70%), #13190e;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .creator-badge-scene {
     position: absolute;
@@ -132,6 +137,12 @@ html[data-presentation-motion='reduced'] .creator-badge-controls button {
     }
     .creator-badge-stage {
         height: 460px;
+
+        background: var(--surface);
+
+        border-color: var(--border-soft);
+
+        box-shadow: none;
     }
     .creator-author .social-actions {
         align-items: flex-start;

@@ -36,11 +36,16 @@
     padding: 20px;
     border: 1px solid #ffffff20;
     border-radius: 15px;
-    background: linear-gradient(145deg, #20261c, #171c15);
-    box-shadow: 0 5px 18px #00000012;
+
     display: flex;
     flex-direction: column;
     gap: 11px;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .game-review-marquee-author {
     display: flex;
@@ -180,6 +185,12 @@
         transition:
             border-color 0.2s,
             box-shadow 0.2s;
+
+        background: var(--surface);
+
+        border-color: var(--border-soft);
+
+        box-shadow: none;
     }
     .game-review-marquee-card.community-review:hover {
         border-color: #ffd21f55;
@@ -191,6 +202,12 @@
         width: 280px;
         flex-basis: 280px;
         padding: 18px;
+
+        background: var(--surface);
+
+        border-color: var(--border-soft);
+
+        box-shadow: none;
     }
     .game-review-marquee {
         gap: 12px;

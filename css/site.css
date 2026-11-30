@@ -4,6 +4,10 @@
 :root {
     color-scheme: dark;
     --bg: #131414;
+    --surface-raised: #232525;
+    --secondary: #c4c6c0;
+    --border-soft: #f5f5ef1a;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --surface: #1a1b1b;
     --line: #2c2d2c;
     --text: #f5f5ef;
@@ -62,7 +66,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible,
-[contenteditable="true"]:focus-visible {
+[contenteditable='true']:focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 5px;
 }

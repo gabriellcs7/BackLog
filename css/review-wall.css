@@ -68,11 +68,16 @@
     gap: 20px;
 }
 .popular-review-wall .home-review-card {
-    padding: 25px;
     border: 1px solid #ffffff1d;
     border-radius: 24px;
-    background: radial-gradient(ellipse at top right, #ffd21f05, transparent 65%), #191d17;
-    box-shadow: 0 12px 30px #0002;
+
+    padding: 24px;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .popular-review-wall .home-review-game {
     align-items: flex-start;
@@ -183,6 +188,14 @@
 @media (prefers-reduced-motion: no-preference) {
     .popular-review-wall .home-review-card {
         transition: border-color 180ms ease;
+
+        padding: 24px;
+
+        background: var(--surface);
+
+        border-color: var(--border-soft);
+
+        box-shadow: none;
     }
     .popular-review-wall .home-review-card:hover {
         border-color: #ffd21f55;

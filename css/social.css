@@ -242,11 +242,20 @@
 .profile-review-card {
     display: flex;
     align-items: start;
-    gap: 16px;
-    padding: 18px;
+
     border: 1px solid #ffffff21;
     border-radius: 10px;
     min-width: 0;
+
+    padding: 20px;
+
+    gap: 16px;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .profile-review-card img {
     width: 60px;
@@ -492,11 +501,18 @@
     margin: 20px 0;
 }
 .community-review {
-    padding: 24px;
     border: 1px solid #ffffff24;
     border-radius: 11px;
-    background: #191c17;
+
     min-width: 0;
+
+    padding: 24px;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .community-review-header {
     display: flex;
@@ -518,9 +534,11 @@
     height: 34px;
     flex-shrink: 0;
     border-radius: 11px;
-    background: #ffd21f1c;
+
     color: var(--yellow);
     font-weight: 700;
+
+    background: var(--surface-raised);
 }
 .player-link {
     color: var(--text);
@@ -610,7 +628,13 @@
 }
 @media (max-width: 560px) {
     .community-review {
-        padding: 18px 14px;
+        padding: 24px;
+
+        background: var(--surface);
+
+        border-color: var(--border-soft);
+
+        box-shadow: none;
     }
     .review-comment {
         padding: 12px;
@@ -801,10 +825,17 @@
 }
 .home-review-card {
     min-width: 0;
-    padding: 22px;
-    background: #1a1d1a;
+
     border: 1px solid #ffffff12;
     border-radius: 14px;
+
+    padding: 24px;
+
+    background: var(--surface);
+
+    border-color: var(--border-soft);
+
+    box-shadow: none;
 }
 .home-review-game {
     display: flex;

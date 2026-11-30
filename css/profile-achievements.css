@@ -84,7 +84,7 @@
     color: var(--yellow);
     border-color: #ffd21f55;
     background: #ffd21f0b;
-    box-shadow: none;
+    box-shadow: 0 0 20px #ffd21f08;
 }
 .achievement-copy {
     min-width: 0;
@@ -144,11 +144,15 @@ html[data-presentation-motion='full'] .achievement-tile {
         transform 0.2s;
 }
 html[data-presentation-motion='full'] .achievement-tile:hover {
+    transform: translateY(-2px);
     border-color: #ffd21f66;
     box-shadow: 0 7px 24px #0002;
 }
 html[data-presentation-motion='full'] .achievement-medal svg {
     transition: transform 0.25s;
+}
+html[data-presentation-motion='full'] .achievement-tile.is-unlocked:hover .achievement-medal svg {
+    transform: rotate(-7deg) scale(1.08);
 }
 @media (max-width: 900px) {
     .milestone-grid {

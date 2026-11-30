@@ -24,7 +24,7 @@
     min-width: 38px;
     border: 1px solid #ffffff20 !important;
     border-radius: 9px !important;
-    font-weight: 600;
+    font-weight: 700;
 }
 .fold-review-trigger[aria-expanded='true'] {
     background: #ffda1619 !important;

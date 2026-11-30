@@ -1,0 +1,47 @@
+/* Only the notification bell receives the Specular Button treatment. */
+/* Same glass surface and light renderer as the approved Specular Button preview. */
+:where(.has-specular-rim) {
+    position: relative;
+}
+.has-specular-rim {
+    isolation: isolate;
+    background-image: none;
+    background-color: color-mix(in srgb, var(--specular-color, #dce6be) 4%, transparent);
+    box-shadow: 0 10px 24px -14px #0007;
+}
+.has-specular-rim:not([aria-pressed='true']):not([aria-selected='true']):not(.selected):not(
+        .active
+    ) {
+    border-color: color-mix(in srgb, var(--specular-color, #dce6be) 35%, transparent);
+}
+.has-specular-light:not([aria-pressed='true']):not([aria-selected='true']):not(.selected):not(
+        .active
+    ) {
+    border-color: transparent;
+}
+.has-specular-rim > canvas.specular-light {
+    position: absolute !important;
+    inset: -24px auto auto var(--specular-left, -24px) !important;
+    display: block;
+    width: var(--specular-width, calc(100% + 48px)) !important;
+    height: calc(100% + 48px) !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    z-index: 1;
+    border: 0 !important;
+    background: none !important;
+    border-radius: 0;
+    transform: none !important;
+    animation: none !important;
+}
+.has-specular-rim:disabled > canvas.specular-light {
+    opacity: 0;
+}
+
+.has-specular-rim:not(.has-specular-light) > canvas.specular-light,
+.has-specular-rim > canvas.specular-light[hidden] {
+    display: none !important;
+}

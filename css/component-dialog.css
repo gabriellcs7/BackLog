@@ -6,7 +6,13 @@
     padding: 26px;
     border: 1px solid #515640;
     border-radius: 18px;
-    background: var(--surface);
+    background:
+        radial-gradient(
+            400px circle at var(--dialog-x, -500px) var(--dialog-y, -500px),
+            #ffd21f09,
+            transparent 70%
+        ),
+        #191c16;
     color: var(--text);
     box-shadow: 0 30px 100px #0009;
 }
@@ -54,7 +60,7 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 12px 14px;
-    background: var(--surface);
+    background: #10130f;
     color: var(--text);
     font: inherit;
 }
@@ -91,7 +97,7 @@
     font: 12px inherit;
     border: 1px solid #464d3a;
     border-radius: 5px;
-    background: var(--surface-raised);
+    background: #2b3024;
     box-shadow: 0 2px #10140d;
 }
 .component-dialog-footer {
@@ -108,6 +114,9 @@
 }
 .component-dialog [data-no-translate] {
     font: inherit;
+}
+html[data-card-glow='false'] .component-dialog {
+    background: #191c16;
 }
 @media (prefers-reduced-motion: no-preference) {
     html:not([data-presentation-motion='reduced']) .component-dialog[open] {
@@ -158,7 +167,7 @@
     padding: 13px 10px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: var(--surface);
+    background: #11160e;
     font-size: 12px;
     cursor: pointer;
     transition:

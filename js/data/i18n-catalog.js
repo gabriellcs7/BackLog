@@ -1183,70 +1183,29 @@ Object.assign(window.BacklogPortuguese, {
     'Current version': 'Versão atual',
     'The first version and today’s BackLog.': 'A primeira versão e o BackLog de hoje.',
     'Drag the divider to compare.': 'Arraste o divisor para comparar.',
-    'Compare the first version with the current interface.':
-        'Compare a primeira versão com a interface atual.',
-    'First version on the left, current version on the right.':
-        'Primeira versão à esquerda, versão atual à direita.',
-    'Screenshots from the first saved version and November 2026.':
-        'Capturas da primeira versão salva e de novembro de 2026.',
-    'The original screenshot uses the fonts available offline.':
-        'A captura original usa as fontes disponíveis sem internet.',
-    'How BackLog changed': 'Como o BackLog mudou',
+    'Compare the first version with the current interface.': 'Compare a primeira versão com a interface atual.',
+    'First version on the left, current version on the right.': 'Primeira versão à esquerda, versão atual à direita.',
+    'Screenshots from the first saved version and November 2026.': 'Capturas da primeira versão salva e de novembro de 2026.',
+    'The original screenshot uses the fonts available offline.': 'A captura original usa as fontes disponíveis sem internet.',
+    'How BackLog changed': 'Como o BackLog mudou'
 });
 
 Object.assign(window.BacklogPortuguese, {
-    'I liked this game': 'Gostei deste jogo',
-    'Shows a heart with your review.': 'Mostra um coração junto da sua review.',
-    'This player liked this game.': 'Esta pessoa gostou deste jogo.',
-    'Game hearts need the latest database update. Your draft is still here.':
-        'Os corações nos jogos precisam da atualização mais recente do banco de dados. Seu rascunho continua aqui.',
+ 'I liked this game':'Gostei deste jogo',
+ 'Shows a heart with your review.':'Mostra um coração junto da sua review.',
+ 'This player liked this game.':'Esta pessoa gostou deste jogo.',
+ 'Game hearts need the latest database update. Your draft is still here.':'Os corações nos jogos precisam da atualização mais recente do banco de dados. Seu rascunho continua aqui.'
 });
 
 Object.assign(window.BacklogPortuguese, {
-    'Interactive creator badge.': 'Crachá interativo do criador.',
-    'Creator badge with Gabriel’s photo.': 'Crachá do criador com a foto de Gabriel.',
-    'Drag to move · click to flip': 'Arraste para mover · clique para virar',
-    'Flip badge': 'Virar crachá',
-    'Reset position': 'Redefinir posição',
+ 'Interactive creator badge.':'Crachá interativo do criador.',
+ 'Creator badge with Gabriel’s photo.':'Crachá do criador com a foto de Gabriel.',
+ 'Drag to move · click to flip':'Arraste para mover · clique para virar',
+ 'Flip badge':'Virar crachá',
+ 'Reset position':'Redefinir posição'
 });
 
 Object.assign(window.BacklogPortuguese, {
-    'The creator badge is adapted from React Bits and rendered with Three.js.':
-        'O crachá do criador foi adaptado do React Bits e usa Three.js para a renderização.',
-    'Component license': 'Licença do componente',
-});
-
-Object.assign(window.BacklogPortuguese, {
-    'Catalog preview': 'Prévia do catálogo',
-    'Collection and diary': 'Coleção e diário',
-    'Reviews and ratings': 'Avaliações e notas',
-    'Get started': 'Comece agora',
-    'Project timeline': 'Evolução do projeto',
-    'Behind backlog': 'Por trás do backlog',
-    Feed: 'Feed',
-    'Sources and licenses': 'Fontes e licenças',
-    'Play log': 'Registro de jogos',
-    'Player profile': 'Perfil do jogador',
-    'Sync and backup': 'Sincronização e cópia de segurança',
-    'Choose how menus and interface transitions move.':
-        'Escolha como os menus e as transições da interface se movem.',
-    'Your device requests reduced motion. Interface transitions are reduced.':
-        'Seu dispositivo solicita movimento reduzido. As transições da interface estão reduzidas.',
-    'Using your device setting. Interface transitions are on.':
-        'Usando a preferência do dispositivo. As transições da interface estão ativadas.',
-    'Gabriel, creator of BackLog': 'Gabriel, criador do BackLog',
-    'Some earlier interface experiments used React Bits. Their licenses remain in the project.':
-        'Alguns experimentos anteriores da interface usaram React Bits. As licenças permanecem no projeto.',
-});
-
-Object.assign(window.BacklogPortuguese, {
-    'Choose how menus and interface transitions move.':
-        'Escolha como os menus e as transições da interface se movem.',
-    'Your device requests reduced motion. Interface transitions are reduced.':
-        'Seu dispositivo solicita movimento reduzido. As transições da interface estão reduzidas.',
-    'Using your device setting. Interface transitions are on.':
-        'Usando a preferência do dispositivo. As transições da interface estão ativadas.',
-    'Gabriel, creator of BackLog': 'Gabriel, criador do BackLog',
-    'Some earlier interface experiments used React Bits. Their licenses remain in the project.':
-        'Alguns experimentos anteriores da interface usaram React Bits. As licenças permanecem no projeto.',
+ 'The creator badge is adapted from React Bits and rendered with Three.js.':'O crachá do criador foi adaptado do React Bits e usa Three.js para a renderização.',
+ 'Component license':'Licença do componente'
 });

@@ -3,7 +3,7 @@
     padding: 17px;
     border-color: #ffffff16;
     border-radius: 20px;
-    background: var(--surface);
+    background: radial-gradient(ellipse at 0 0, #85965112, transparent 65%), #181e16;
     box-shadow: 0 20px 60px #0002;
 }
 .profile-stats-heading {
@@ -32,9 +32,9 @@
     display: none;
 }
 .player-profile .profile-overview .profile-metrics {
+    gap: 10px;
     align-content: start;
     min-height: 0;
-    gap: 12px;
 }
 .player-profile .profile-overview .profile-stat {
     position: relative;
@@ -43,15 +43,13 @@
     align-items: start;
     justify-content: start;
     gap: 0;
+    padding: 13px 14px 12px;
     border: 1px solid #b2c19722;
     border-radius: 13px;
     color: inherit;
+    background: linear-gradient(145deg, #35402a30, #191e1600);
     text-align: left;
     overflow: hidden;
-    padding: 16px;
-    background: var(--surface);
-    border-color: var(--border-soft);
-    box-shadow: none;
 }
 .player-profile .profile-overview .profile-stat:hover {
     border-color: #e6c93480;
@@ -89,10 +87,10 @@
     font-size: 32px;
     letter-spacing: -1.6px;
     line-height: 1;
-    font-weight: 600;
+    font-weight: 700;
 }
 .player-profile .profile-stat .profile-stat-caption {
-    font-size: 12px;
+    font-size: 11px;
     margin-top: 6px;
     color: #d2d8c8;
 }
@@ -108,26 +106,23 @@ html[data-presentation-motion='full'] .profile-overview .profile-stat {
         transform 0.2s,
         box-shadow 0.2s;
 }
+html[data-presentation-motion='full'] .profile-overview .profile-stat:hover {
+    transform: translateY(-3px);
+}
 @media (max-width: 560px) {
     .player-profile .profile-overview .profile-totals {
+        padding: 13px;
         border-radius: 17px;
-        padding: 16px;
-        background: var(--surface);
-        border-color: var(--border-soft);
-        box-shadow: none;
     }
     .profile-stats-heading h2 {
         font-size: 12px;
     }
     .player-profile .profile-overview .profile-metrics {
-        gap: 12px;
+        gap: 7px;
     }
     .player-profile .profile-overview .profile-stat {
+        padding: 10px 9px;
         border-radius: 10px;
-        padding: 16px;
-        background: var(--surface);
-        border-color: var(--border-soft);
-        box-shadow: none;
     }
     .player-profile .profile-overview .profile-stat strong {
         font-size: 28px;
@@ -140,7 +135,7 @@ html[data-presentation-motion='full'] .profile-overview .profile-stat {
         font-size: 14px;
     }
     .player-profile .profile-stat .profile-stat-caption {
-        font-size: 12px;
+        font-size: 10px;
         min-height: 28px;
         line-height: 1.4;
     }

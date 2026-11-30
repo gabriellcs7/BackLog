@@ -26,8 +26,8 @@
             feedback.textContent =
                 mode === 'auto'
                     ? device.matches
-                        ? 'Your device requests reduced motion. Interface transitions are reduced.'
-                        : 'Using your device setting. Interface transitions are on.'
+                        ? 'Your device requests reduced motion. Choose Full animations to enable the 3D presentations.'
+                        : 'Using your device setting. Animations are on.'
                     : motion.matches
                       ? 'Reduced motion is on.'
                       : 'Full animations are on.';

@@ -113,6 +113,7 @@
 html[data-presentation-motion='full']
     [data-rating-theme='cuphead']
     :is(.rating-tv-noise, .rating-tv-noise-empty) {
+    animation: rating-tv-static 0.64s steps(1, end) infinite;
 }
 @keyframes rating-tv-static {
     0%,

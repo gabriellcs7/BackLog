@@ -37,12 +37,14 @@
         <script src="js/settings-profile.js" defer></script>
         <script src="../js/avatar-upload.js" defer></script>
         <script src="../js/presentation-motion.js" defer></script>
+        <script src="../js/background-paths.js" defer></script>
         <link rel="stylesheet" href="../css/product-tour.css?v=20261123-sharp-2" />
         <link rel="stylesheet" href="../css/status-undo.css" />
         <link rel="stylesheet" href="../css/footer.css" />
         <link rel="stylesheet" href="../css/component-dialog.css?v=20261125-2" />
         <link rel="stylesheet" href="../css/mobile-dock.css?v=20261127-1" />
         <link rel="stylesheet" href="../css/game-hearts.css?v=20261127-1" />
+        <link rel="stylesheet" href="../css/notification-specular.css?v=20261128-bell-4" />
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -117,7 +119,7 @@
         <main id="main" class="settings-page shell">
             <header class="settings-hero">
                 <div>
-                    <h1>Make BackLog yours</h1>
+                    <h1>Make BackLog yours<span>.</span></h1>
                     <p>Interface, animation, and account preferences.</p>
                     <span class="settings-saved" id="settings-save-state" role="status"
                         ><i aria-hidden="true"></i><span>Saved automatically</span></span
@@ -250,7 +252,7 @@
                             ></span>
                             <div>
                                 <h2>Animation preferences</h2>
-                                <p>Choose how menus and interface transitions move.</p>
+                                <p>Adjust motion effects and background animations.</p>
                             </div>
                         </div>
                         <div class="settings-option">
@@ -263,6 +265,38 @@
                                 <option value="full">Full animations</option>
                                 <option value="reduced">Reduced motion</option>
                             </select>
+                        </div>
+                        <div class="settings-option">
+                            <div>
+                                <h3 id="label-background">Animated background</h3>
+                                <p>Show the golden paths behind the pages.</p>
+                            </div>
+                            <button
+                                class="settings-switch"
+                                type="button"
+                                role="switch"
+                                aria-checked="true"
+                                aria-labelledby="label-background"
+                                data-preference="background"
+                            >
+                                <span></span>
+                            </button>
+                        </div>
+                        <div class="settings-option">
+                            <div>
+                                <h3 id="label-cardGlow">Card glow</h3>
+                                <p>Let a soft light follow your pointer over cards.</p>
+                            </div>
+                            <button
+                                class="settings-switch"
+                                type="button"
+                                role="switch"
+                                aria-checked="true"
+                                aria-labelledby="label-cardGlow"
+                                data-preference="cardGlow"
+                            >
+                                <span></span>
+                            </button>
                         </div>
                     </section>
                     <section class="settings-card" id="settings-notifications">
@@ -504,7 +538,7 @@
         </main>
         <dialog class="social-dialog" id="profile-dialog" aria-labelledby="edit-profile-title">
             <form id="profile-form">
-                <h2 id="edit-profile-title">Edit profile</h2>
+                <h2 id="edit-profile-title">Edit profile<span>.</span></h2>
                 <div class="photo-editor">
                     <span id="photo-preview" class="player-avatar">P</span>
                     <div>
@@ -582,7 +616,7 @@
             aria-labelledby="profile-banner-title"
         >
             <form id="profile-banner-form">
-                <h2 id="profile-banner-title">Profile banner</h2>
+                <h2 id="profile-banner-title">Profile banner<span>.</span></h2>
                 <label for="profile-banner-game">Game artwork</label>
                 <select id="profile-banner-game">
                     <option value="">No banner</option>
@@ -606,7 +640,7 @@
         >
             <form id="favorites-form">
                 <div class="favorites-picker-heading">
-                    <h2 id="edit-favorites-title">Your favorite four</h2>
+                    <h2 id="edit-favorites-title">Your favorite four<span>.</span></h2>
                     <p id="favorites-count" class="social-small" role="status"></p>
                 </div>
                 <p class="social-small" id="favorite-reorder-help">
@@ -735,6 +769,7 @@
         </footer>
         <script src="js/settings.js" defer></script>
         <script src="../js/select-controls.js" defer></script>
+        <script src="../js/card-effects.js" defer></script>
         <script src="../js/animated-tabs.js" defer></script>
         <script src="../js/quick-search.js" defer></script>
         <script src="../js/rich-tooltips.js" defer></script>
@@ -747,5 +782,6 @@
         <script src="../js/component-dialog.js?v=20261125-1" defer></script>
         <script src="../js/keyboard-shortcuts.js?v=20261125-1" defer></script>
         <script src="../js/mobile-dock.js?v=20261127-1" defer></script>
+        <script src="../js/notification-specular.js?v=20261128-bell-4" defer></script>
     </body>
 </html>

@@ -6,7 +6,7 @@
     let serial = 0,
         scheduled = false;
     const targets =
-        '.about-section>p,#profile-bio,#list-page-description,.collection-list-description,.community-review-text,#review-saved-text,.home-review-copy';
+        '.about-section>p,#profile-bio,#list-page-description,.glass-folder-description,.community-review-text,#review-saved-text,.home-review-copy';
     function reduced() {
         return (
             window.BacklogMotion?.matches ?? matchMedia('(prefers-reduced-motion:reduce)').matches

@@ -30,7 +30,7 @@
     padding: 27px;
     border: 1px solid #ffffff1c;
     border-radius: 17px;
-    background: var(--surface);
+    background: #1a2017;
 }
 .project-card h2 {
     font-size: 19px;
@@ -125,7 +125,7 @@
     padding: 14px 17px;
     border: 1px solid #ffffff25;
     border-radius: 12px;
-    background: var(--surface);
+    background: #1b2117;
     color: #eef2e6;
     font: inherit;
 }
@@ -141,7 +141,7 @@
 .project-question {
     border: 1px solid #ffffff20;
     border-radius: 12px;
-    background: var(--surface);
+    background: #1b2117;
     overflow: hidden;
 }
 .project-question[hidden] {
@@ -156,7 +156,7 @@
     list-style: none;
     padding: 20px 23px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.5;
 }
 .project-question summary::-webkit-details-marker {

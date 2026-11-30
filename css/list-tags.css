@@ -6,7 +6,7 @@
     padding: 9px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: var(--surface);
+    background: #11160f;
 }
 .tag-input-shell:focus-within {
     border-color: #ffd21f80;

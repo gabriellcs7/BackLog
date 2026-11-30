@@ -87,7 +87,7 @@
     .mobile-dock-link:focus-visible {
         transform: translateY(-7px) scale(1.16);
         color: var(--yellow);
-        background: var(--surface-raised);
+        background: #3a4020;
     }
     .mobile-dock-link:focus-visible .mobile-dock-label {
         opacity: 1;
@@ -108,8 +108,13 @@
 }
 @media (max-width: 800px) and (hover: hover) {
     .mobile-dock-link:hover {
-        background: var(--surface-raised);
+        transform: translateY(-8px) scale(1.2);
+        background: #3a4020;
         color: var(--yellow);
+    }
+    .mobile-dock-link:hover + .mobile-dock-link,
+    .mobile-dock-link:has(+ .mobile-dock-link:hover) {
+        transform: translateY(-3px) scale(1.06);
     }
     .mobile-dock-link:hover .mobile-dock-label {
         opacity: 1;

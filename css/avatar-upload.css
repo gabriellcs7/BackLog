@@ -33,7 +33,7 @@
 .avatar-upload-dropzone.is-dragging {
     border-color: var(--yellow);
     background: #ffd21f0b;
-    box-shadow: none;
+    box-shadow: inset 0 0 25px #ffd21f04;
 }
 .avatar-upload-dropzone:focus-visible,
 .avatar-upload-field:focus-within .avatar-upload-dropzone {

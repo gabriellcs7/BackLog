@@ -36,7 +36,7 @@
     min-width: 0;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: var(--surface);
+    background: #191c17;
     overflow: hidden;
 }
 .gaming-news-card > a {
@@ -48,7 +48,7 @@
 .gaming-news-image {
     overflow: hidden;
     position: relative;
-    background: var(--surface);
+    background: #23271d;
 }
 .gaming-news-image img {
     width: 100%;
@@ -73,13 +73,13 @@
 }
 .gaming-news-category {
     color: var(--yellow);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 .gaming-news-copy h3 {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.35;
     letter-spacing: -0.025em;
     margin: 0;
@@ -145,7 +145,7 @@
     color: #fff;
     backdrop-filter: blur(12px);
     font-size: 9px;
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: 0.17em;
 }
 .gaming-news-featured .gaming-news-copy {
@@ -216,7 +216,11 @@
     }
     @media (hover: hover) {
         .gaming-news-card:hover {
+            translate: 0 -3px;
             box-shadow: 0 14px 35px #0004;
+        }
+        .gaming-news-card:hover img {
+            transform: scale(1.035);
         }
     }
 }
@@ -300,7 +304,7 @@
 }
 /* Preserva os títulos e logotipos das artes oficiais nos cards menores. */
 .gaming-news-card:not(.gaming-news-featured) .gaming-news-image {
-    background: var(--surface);
+    background: #10150f;
 }
 .gaming-news-card:not(.gaming-news-featured) .gaming-news-image img {
     object-fit: contain;

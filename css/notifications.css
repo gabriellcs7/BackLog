@@ -40,7 +40,7 @@
     background: var(--yellow);
     color: #15180e;
     font-size: 9px;
-    font-weight: 600;
+    font-weight: 700;
 }
 .notifications-panel {
     position: fixed;
@@ -52,10 +52,9 @@
     overscroll-behavior: contain;
     border: 1px solid #ffffff26;
     border-radius: 16px;
+    background: linear-gradient(145deg, #24291e, #171c15);
     color: var(--text);
-    background: var(--surface);
-    border-color: var(--border-soft);
-    box-shadow: none;
+    box-shadow: 0 20px 70px #000b;
 }
 .notifications-heading {
     display: flex;
@@ -88,7 +87,7 @@
     padding: 4px;
     border: 1px solid #ffffff13;
     border-radius: 9px;
-    background: var(--surface);
+    background: #13180f;
 }
 .notifications-tabs button {
     flex: 1;
@@ -137,7 +136,7 @@
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--surface-raised);
+    background: #444a2b;
     border: 2px solid #20261a;
     color: var(--yellow);
     font-size: 8px;
@@ -326,10 +325,19 @@ html[data-presentation-motion='full'] .notification-bell {
         background 220ms ease;
 }
 html[data-presentation-motion='full'] .notification-bell:hover {
-    box-shadow: none;
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px #ffd21f1c;
 }
 html[data-presentation-motion='full'] .notification-bell:active {
     transform: translateY(0) scale(0.95);
+}
+html[data-presentation-motion='full'] .notification-bell:hover svg {
+    animation: notification-ring 650ms ease-in-out;
+    transform-origin: 50% 20%;
+}
+html[data-presentation-motion='full'] .notification-bell.has-new-notification svg {
+    animation: notification-ring 800ms ease-in-out;
+    transform-origin: 50% 20%;
 }
 html[data-presentation-motion='full']
     .notification-bell.has-new-notification

@@ -36,7 +36,9 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -56,13 +58,31 @@ img {
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[contenteditable="true"]:focus-visible {
     outline: 2px solid var(--yellow);
     outline-offset: 5px;
 }
 
 [hidden] {
     display: none !important;
+}
+
+/* Browser controls follow the same palette as the interface. */
+::selection {
+    color: var(--bg);
+    background: var(--yellow);
+}
+:where(input, textarea, [contenteditable='true']) {
+    caret-color: var(--yellow);
+}
+@media (forced-colors: active) {
+    :focus-visible {
+        outline-color: Highlight;
+    }
 }
 
 .shell {

@@ -235,7 +235,10 @@ h1 > span:not(.title-dot) {
 }
 
 .section-tabs a {
-    padding: 0 0 16px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 0;
     position: relative;
 }
 
@@ -511,14 +514,10 @@ h1 > span:not(.title-dot) {
         gap: 20px;
         margin-top: 24px;
         flex-wrap: wrap;
-        font-size: 10px;
+        font-size: 12px;
     }
 
-    .section-tabs a:last-child {
-        display: none;
-    }
-
-    .discover-heading h2 {
+.discover-heading h2 {
         font-size: 23px;
     }
 

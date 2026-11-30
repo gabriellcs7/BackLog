@@ -512,11 +512,12 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
     }
     .settings-sidebar nav {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .settings-sidebar nav > a {
         padding: 11px 8px;
-        font-size: 10px;
+        min-height: 44px;
+        font-size: 12px;
         gap: 6px;
     }
     .settings-sidebar nav > a svg {
@@ -560,7 +561,7 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
         font-size: 9px;
     }
     .settings-language small {
-        font-size: 8px;
+        font-size: 10px;
     }
     .settings-language-options {
         gap: 9px;
@@ -586,10 +587,7 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
         flex-direction: column;
         gap: 15px;
     }
-    .settings-sidebar nav > a {
-        font-size: 9px;
-    }
-    .settings-shortcuts > div {
+.settings-shortcuts > div {
         gap: 12px;
     }
 }

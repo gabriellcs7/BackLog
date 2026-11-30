@@ -1,4 +1,4 @@
-/* An explicitly requested, read-only tour. Only progress is kept in this tab. */
+/* Read-only tour. Automatic runs are bound to the authenticated account. */
 (() => {
     'use strict';
     const key = 'backlog:tour:v1',
@@ -80,7 +80,9 @@
             'Ajuste idioma, animações e aparência aqui. Você pode reiniciar este passeio em Ajuda.',
         ],
     ];
-    let progress = null,
+    let owner = null,
+        automatic = false,
+        progress = null,
         dialog,
         frame,
         tip,
@@ -98,6 +100,9 @@
                 Number.isInteger(p.step) &&
                 p.step >= 0 &&
                 p.step < steps.length &&
+                typeof p.time === 'number' &&
+                (!p.automatic || typeof p.owner === 'string') &&
+                Date.now() - p.time >= 0 &&
                 Date.now() - p.time < 1200000
                 ? p
                 : null;
@@ -107,7 +112,10 @@
     }
     function store(index) {
         try {
-            sessionStorage.setItem(key, JSON.stringify({ step: index, time: Date.now() }));
+            sessionStorage.setItem(
+                key,
+                JSON.stringify({ step: index, time: Date.now(), owner, automatic })
+            );
             return true;
         } catch {
             return false;
@@ -142,12 +150,31 @@
         if (!store(index)) return;
         const url = new URL(steps[index][0], base);
         if (matches(url)) {
-            progress = { step: index, time: Date.now() };
+            progress = { step: index, time: Date.now(), owner, automatic };
             show();
         } else location.assign(url.href);
     }
-    function start() {
-        if (document.querySelector('dialog[open]')) return;
+    function canStart() {
+        if (
+            typeof HTMLDialogElement.prototype.showModal !== 'function' ||
+            progress ||
+            dialog?.open ||
+            document.querySelector('dialog[open]')
+        )
+            return false;
+        try {
+            sessionStorage.setItem(key + ':probe', '1');
+            sessionStorage.removeItem(key + ':probe');
+            return true;
+        } catch {
+            return false;
+        }
+    }
+    function start(options = {}) {
+        if (!canStart()) return false;
+        owner = options.owner || null;
+        automatic = options.automatic === true;
+        if (automatic && (!owner || window.BacklogAccount?.user?.id !== owner)) return false;
         originFocus = document.activeElement;
         if (!store(0)) {
             const f = document.querySelector('#tour-feedback');
@@ -156,9 +183,15 @@
                     'Allow tab storage to start the tour.',
                     'Permita o armazenamento da aba para iniciar o passeio.'
                 );
-            return;
+            return false;
         }
+        window.dispatchEvent(
+            new CustomEvent('backlog-tour-start', {
+                detail: { automatic, owner: window.BacklogAccount?.user?.id || null },
+            })
+        );
         go(0);
+        return true;
     }
     function button(label, cls, click) {
         const b = document.createElement('button');
@@ -288,11 +321,21 @@
         progress = read();
         if (progress) {
             if (matches(new URL(steps[progress.step][0], base))) {
-                Promise.race([
-                    Promise.resolve(window.BacklogAccount?.ready),
-                    new Promise((r) => setTimeout(r, 2500)),
-                ]).then(() => {
-                    if (progress) show();
+                const ready = progress.automatic
+                    ? Promise.resolve(window.BacklogAccount?.ready)
+                    : Promise.race([
+                          Promise.resolve(window.BacklogAccount?.ready),
+                          new Promise((resolve) => setTimeout(resolve, 2500)),
+                      ]);
+                ready.then(() => {
+                    if (!progress) return;
+                    if (progress.automatic && window.BacklogAccount?.user?.id !== progress.owner) {
+                        stop();
+                        return;
+                    }
+                    owner = progress.owner || null;
+                    automatic = progress.automatic === true;
+                    show();
                 });
             } else clear();
         }
@@ -303,9 +346,29 @@
     window.addEventListener('pageshow', (e) => {
         if (e.persisted) {
             progress = read();
-            if (progress && matches(new URL(steps[progress.step][0], base))) show();
-            else stop();
+            if (
+                progress &&
+                matches(new URL(steps[progress.step][0], base)) &&
+                (!progress.automatic || window.BacklogAccount?.user?.id === progress.owner)
+            ) {
+                owner = progress.owner || null;
+                automatic = progress.automatic === true;
+                show();
+            } else stop();
         }
     });
-    window.BacklogTour = { start, stop };
+    window.addEventListener('backlog-account-change', () => {
+        if (progress?.automatic && window.BacklogAccount?.user?.id !== progress.owner) stop();
+    });
+    window.BacklogTour = {
+        start,
+        stop,
+        canStart,
+        get automatic() {
+            return Boolean(progress?.automatic);
+        },
+        get active() {
+            return Boolean(progress || read());
+        },
+    };
 })();

@@ -486,7 +486,7 @@
                 email,
                 password,
                 options: {
-                    data: { display_name: name },
+                    data: { display_name: name, backlog_tour_version: 1 },
                     emailRedirectTo: /^https?:$/.test(location.protocol)
                         ? new URL('../view/profile.html', base).href
                         : undefined,
@@ -495,6 +495,13 @@
         );
         if (data.session) await synchronize(data.session);
         return Boolean(data.session);
+    }
+    async function claimAutomaticTour() {
+        await ready;
+        const owner = user?.id;
+        if (!client || !owner || user.user_metadata?.backlog_tour_version !== 1) return false;
+        const claimed = checked(await client.rpc('claim_product_tour'));
+        return user?.id === owner && claimed === true;
     }
     async function signOut() {
         if (client) checked(await client.auth.signOut());
@@ -632,6 +639,10 @@
         submitFeedback,
         signIn,
         signUp,
+        claimAutomaticTour,
+        get automaticTourEligible() {
+            return user?.user_metadata?.backlog_tour_version === 1;
+        },
         signOut,
         importDevice,
         saveReview: ownReview,

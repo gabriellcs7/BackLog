@@ -61,7 +61,7 @@
     padding: 12px;
     border: 1px solid #ffffff28;
     border-radius: 13px;
-    background: #1a1e17;
+    background: var(--surface);
     color: var(--text);
     box-shadow: 0 16px 45px #0009;
 }
@@ -70,7 +70,7 @@
     width: 100%;
     margin: 0 0 9px;
     padding: 10px;
-    background: #10140d;
+    background: var(--bg);
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: 7px;

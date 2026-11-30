@@ -50,9 +50,8 @@
         <title>Profile · BackLog</title>
         <link rel="stylesheet" href="../css/interface-effects.css?v=20261128-focus-1" />
         <link rel="stylesheet" href="../css/list-progress.css" />
-        <link rel="stylesheet" href="../css/glass-folder-lists.css" />
+        <link rel="stylesheet" href="../css/list-previews.css" />
         <script src="../js/presentation-motion.js" defer></script>
-        <script src="../js/background-paths.js" defer></script>
         <link rel="stylesheet" href="../css/product-tour.css?v=20261123-sharp-2" />
         <link rel="stylesheet" href="../css/status-undo.css" />
         <link rel="stylesheet" href="../css/common-games.css" />
@@ -63,7 +62,6 @@
         <link rel="stylesheet" href="../css/list-stepper.css?v=20261124-1" />
         <link rel="stylesheet" href="../css/mobile-dock.css?v=20261127-1" />
         <link rel="stylesheet" href="../css/game-hearts.css?v=20261127-1" />
-        <link rel="stylesheet" href="../css/notification-specular.css?v=20261128-bell-4" />
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -164,7 +162,7 @@
                 <div class="profile-identity profile-banner-info">
                     <div id="profile-avatar" class="player-avatar" aria-hidden="true">P</div>
                     <div class="profile-banner-copy">
-                        <span class="eyebrow">PLAYER PROFILE</span>
+                        <span class="eyebrow">Player profile</span>
                         <div class="profile-name-row">
                             <h1 id="profile-name">Your profile</h1>
                             <button
@@ -229,7 +227,7 @@
                     <section class="profile-favorites" aria-labelledby="favorites-title">
                         <div class="social-section-heading">
                             <div>
-                                <h2 id="favorites-title">Your favorite four<span>.</span></h2>
+                                <h2 id="favorites-title">Your favorite four</h2>
                             </div>
                             <button class="social-button" id="choose-favorites" type="button">
                                 Choose favorites ↗
@@ -240,7 +238,7 @@
                     <section class="profile-recent" aria-labelledby="recent-title">
                         <div class="social-section-heading">
                             <div>
-                                <h2 id="recent-title">Recent activity<span>.</span></h2>
+                                <h2 id="recent-title">Recent activity</h2>
                             </div>
                         </div>
                         <div
@@ -263,7 +261,7 @@
                                         class="profile-list-heading-link"
                                         id="profile-lists-link"
                                         href="profile-lists.html"
-                                        >Game lists<span>.</span></a
+                                        >Game lists</a
                                     >
                                 </h2>
                             </div>
@@ -290,7 +288,7 @@
                 </div>
                 <section class="profile-playing" aria-labelledby="profile-playing-title">
                     <div class="social-section-heading">
-                        <h2 id="profile-playing-title">Currently playing<span>.</span></h2>
+                        <h2 id="profile-playing-title">Currently playing</h2>
                     </div>
                     <div id="profile-playing" class="profile-playing-grid"></div>
                     <p id="profile-playing-feedback" class="social-feedback" role="status"></p>
@@ -298,7 +296,7 @@
                 <section class="profile-reviews" aria-labelledby="profile-reviews-title">
                     <div class="social-section-heading">
                         <div>
-                            <h2 id="profile-reviews-title">Reviews<span>.</span></h2>
+                            <h2 id="profile-reviews-title">Reviews</h2>
                         </div>
                     </div>
                     <div id="profile-reviews" class="profile-review-grid"></div>
@@ -319,7 +317,7 @@
                 hidden
             >
                 <div class="common-games-heading">
-                    <h2 id="profile-common-title">Games in common<span>.</span></h2>
+                    <h2 id="profile-common-title">Games in common</h2>
                     <span
                         class="common-games-count"
                         id="profile-common-count"
@@ -338,7 +336,7 @@
             </section>
             <section class="account-panel" id="account" aria-labelledby="account-title">
                 <div>
-                    <span class="eyebrow">SYNC AND BACKUP</span>
+                    <span class="eyebrow">Sync and backup</span>
                     <h2 id="account-title">Your account</h2>
                     <p id="account-note">Your profile and lists are saved on this device.</p>
                 </div>
@@ -413,7 +411,7 @@
         </main>
         <dialog class="social-dialog" id="profile-dialog" aria-labelledby="edit-profile-title">
             <form id="profile-form">
-                <h2 id="edit-profile-title">Edit profile<span>.</span></h2>
+                <h2 id="edit-profile-title">Edit profile</h2>
                 <div class="photo-editor">
                     <span id="photo-preview" class="player-avatar">P</span>
                     <div>
@@ -491,7 +489,7 @@
             aria-labelledby="profile-banner-title"
         >
             <form id="profile-banner-form">
-                <h2 id="profile-banner-title">Profile banner<span>.</span></h2>
+                <h2 id="profile-banner-title">Profile banner</h2>
                 <label for="profile-banner-game">Game artwork</label>
                 <select id="profile-banner-game">
                     <option value="">No banner</option>
@@ -515,7 +513,7 @@
         >
             <form id="favorites-form">
                 <div class="favorites-picker-heading">
-                    <h2 id="edit-favorites-title">Your favorite four<span>.</span></h2>
+                    <h2 id="edit-favorites-title">Your favorite four</h2>
                     <p id="favorites-count" class="social-small" role="status"></p>
                 </div>
                 <p class="social-small" id="favorite-reorder-help">
@@ -557,7 +555,7 @@
             aria-labelledby="list-editor-title"
         >
             <form id="list-form">
-                <h2 id="list-editor-title">Create a list<span>.</span></h2>
+                <h2 id="list-editor-title">Create a list</h2>
                 <input type="hidden" id="list-id" />
                 <nav class="list-stepper-nav" aria-label="List creation steps" hidden>
                     <button type="button" data-list-step="0">
@@ -842,7 +840,6 @@
         </footer>
         <script src="../js/avatar-upload.js" defer></script>
         <script src="../js/select-controls.js" defer></script>
-        <script src="../js/card-effects.js" defer></script>
         <script src="../js/animated-tabs.js" defer></script>
         <script src="../js/quick-search.js" defer></script>
         <script src="../js/rich-tooltips.js" defer></script>
@@ -856,6 +853,5 @@
         <script src="../js/password-strength.js" defer></script>
         <script src="../js/hold-confirm.js" defer></script>
         <script src="../js/mobile-dock.js?v=20261127-1" defer></script>
-        <script src="../js/notification-specular.js?v=20261128-bell-4" defer></script>
     </body>
 </html>

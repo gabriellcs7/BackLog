@@ -48,7 +48,7 @@
     overflow: hidden;
     border: 1px solid #ffffff20;
     border-radius: 10px;
-    background: #090b08;
+    background: var(--bg);
     cursor: zoom-in;
 }
 .game-gallery-shot img {
@@ -90,7 +90,7 @@
     padding: 18px;
     border: 1px solid #ffffff30;
     border-radius: 18px;
-    background: #13180f;
+    background: var(--surface);
     color: var(--text);
     box-shadow: 0 30px 100px #000b;
     overflow: auto;
@@ -125,7 +125,7 @@
     position: relative;
     margin: 0;
     min-height: 130px;
-    background: #080b06;
+    background: var(--bg);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -194,9 +194,6 @@ html[data-presentation-motion='reduced'] .game-gallery-dialog {
             border-color 0.2s,
             box-shadow 0.2s,
             transform 0.2s;
-    }
-    .game-gallery-shot:hover {
-        transform: translateY(-2px);
     }
     .game-gallery-dialog[open] {
         animation: gallery-reveal 0.2s ease-out;

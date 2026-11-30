@@ -3,7 +3,7 @@
     overflow: hidden;
     border: 1px solid #46533a;
     border-radius: 18px;
-    background: #171c14;
+    background: var(--surface);
 }
 .project-comparison-heading {
     padding: 24px;
@@ -22,7 +22,7 @@
     aspect-ratio: 1280 / 860;
     overflow: hidden;
     isolation: isolate;
-    background: #101410;
+    background: var(--surface);
 }
 .project-image-compare img {
     position: absolute;
@@ -61,7 +61,7 @@
     left: var(--comparison-split);
     width: 2px;
     background: var(--yellow);
-    box-shadow: 0 0 14px #ffd21f33;
+    box-shadow: none;
     pointer-events: none;
 }
 .project-comparison-grip {

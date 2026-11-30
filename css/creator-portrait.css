@@ -1,0 +1,9 @@
+.project-author.creator-author { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.6fr); gap: 40px; padding: 32px; align-items: center; }
+.creator-author-copy { max-width: 60ch; }
+.creator-author h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; line-height: 1.2; }
+.creator-author p { font-size: 14px; line-height: 1.7; }
+.creator-author .social-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.creator-portrait { margin: 0; min-width: 0; }
+.creator-portrait img { width: 100%; max-width: 300px; aspect-ratio: 4/5; object-fit: cover; object-position: 55% 58%; border-radius: 12px; }
+.creator-portrait figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; }
+@media (max-width: 680px) { .project-author.creator-author { grid-template-columns: 1fr; padding: 24px; gap: 24px; } }

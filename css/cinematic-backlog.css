@@ -1,7 +1,7 @@
 /* Apresentação da coleção, com conteúdo visível sem animações. */
 .cinematic-backlog {
     margin: 64px 0 80px;
-    background: #10120f;
+    background: var(--bg);
     border-block: 1px solid var(--line);
 }
 .cinematic-stage {
@@ -12,16 +12,6 @@
     --phone-scale: 0.85;
     --phone-height: 493px;
 }
-.cinematic-grid {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-        linear-gradient(#ffffff06 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse at center, #000, transparent 75%);
-}
 .cinematic-intro {
     text-align: center;
     padding: 20px 12px 65px;
@@ -30,19 +20,17 @@
 .cinematic-copy .eyebrow,
 .cinematic-cta .eyebrow {
     color: var(--yellow);
-    font-size: 10px;
-    letter-spacing: 0.23em;
+    font-size: 12px;
+    letter-spacing: 0;
 }
 .cinematic-intro h2 {
     margin: 22px 0;
-    font-size: clamp(40px, 6.3vw, 96px);
-    letter-spacing: -0.055em;
+    font-size: clamp(32px, 4.5vw, 56px);
+    letter-spacing: -0.02em;
     line-height: 1.06;
 }
 .cinematic-intro h2 > span:last-child {
-    background: linear-gradient(#fffff2, #939785);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 .cinematic-intro p,
 .cinematic-cta p {
@@ -53,30 +41,11 @@
     position: relative;
     margin: auto;
     width: 92%;
-    border-radius: 40px;
+    border-radius: 16px;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 0, #ffd21f19, transparent 65%),
-        linear-gradient(145deg, #30351c, #151b14 60%, #0c110d);
-    box-shadow:
-        0 40px 100px -20px #000d,
-        0 20px 40px -20px #000d,
-        inset 0 1px 2px #ffffff25,
-        inset 0 -2px 4px #000d;
     border: 1px solid #ffffff12;
-}
-.cinematic-sheen {
-    position: absolute;
-    inset: 0;
-    z-index: 8;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-        800px circle at var(--light-x, 50%) var(--light-y, 50%),
-        #ffffff10,
-        transparent 45%
-    );
-    mix-blend-mode: screen;
+    background: var(--surface);
+    box-shadow: none;
 }
 .cinematic-panel-content {
     max-width: 1280px;
@@ -171,7 +140,7 @@
     inset: 7px;
     border-radius: 41px;
     overflow: hidden;
-    background: #10150f;
+    background: var(--surface);
     color: #fff;
     padding: 48px 18px 22px;
 }
@@ -203,7 +172,7 @@
     height: 6px;
     background: #8b9a3b;
     border-radius: 50%;
-    box-shadow: 0 0 6px #b3c84b66;
+    box-shadow: none;
 }
 .cinematic-app-header {
     display: flex;
@@ -309,7 +278,7 @@
 }
 .cinematic-counter {
     font-size: 30px;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     line-height: 1;
 }
 .cinematic-phone-metric small {
@@ -352,14 +321,11 @@
     gap: 11px;
     border-radius: 15px;
     padding: 14px;
-    background: linear-gradient(135deg, #555b3e80, #151c14d9);
-    backdrop-filter: blur(24px);
     border: 1px solid #ffffff1c;
-    box-shadow:
-        0 25px 50px -12px #000c,
-        inset 0 1px 1px #ffffff30;
     z-index: 6;
     white-space: nowrap;
+    background: var(--surface);
+    box-shadow: none;
 }
 .cinematic-badge-rating {
     top: 45px;
@@ -396,15 +362,13 @@
     padding: 80px 20px 30px;
 }
 .cinematic-cta h3 {
-    font-size: clamp(34px, 5.5vw, 76px);
+    font-size: clamp(28px, 4vw, 40px);
     line-height: 1.05;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     margin: 22px 0;
 }
 .cinematic-cta h3 > span {
-    background: linear-gradient(#ffffe8, #babd9c);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text);
 }
 .cinematic-cta p {
     max-width: 48ch;
@@ -420,29 +384,23 @@
 .cinematic-cta .button {
     border-radius: 18px;
     padding: 18px 26px;
-    font-weight: 650;
+    font-weight: 600;
     border: 1px solid #ffffff14;
     transition:
         transform 0.35s ease,
         box-shadow 0.35s ease;
 }
 .cinematic-button-primary {
-    color: #17190d;
-    background: linear-gradient(#ffe571, #ffd21f);
-    box-shadow:
-        0 12px 24px -4px #0006,
-        inset 0 1px 1px #fff7,
-        inset 0 -3px 6px #0001;
+    color: #131414;
+    background: var(--yellow);
+    box-shadow: none;
 }
 .cinematic-button-secondary {
-    color: #fff;
-    background: linear-gradient(#30342a, #1c2019);
-    box-shadow:
-        0 12px 24px -4px #000a,
-        inset 0 1px 1px #ffffff26;
+    color: var(--text);
+    background: var(--surface-raised);
+    box-shadow: none;
 }
 .cinematic-cta .button:hover {
-    transform: translateY(-3px);
     box-shadow: 0 20px 32px -6px #0009;
 }
 .cinematic-cta .button:active {
@@ -462,73 +420,9 @@
 .cinematic-footer a:hover {
     color: var(--yellow);
 }
-/* Camadas da sequência de rolagem. */
-.cinematic-enabled {
-    height: 560svh;
-}
-.cinematic-enabled .cinematic-stage {
-    position: sticky;
-    top: 80px;
-    height: calc(100svh - 80px);
-    padding: 0;
-    perspective: 1500px;
-}
-.cinematic-enabled .cinematic-intro {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 25px;
-    will-change: transform, filter, opacity;
-}
-.cinematic-enabled .cinematic-panel {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin: 0;
-    height: 85%;
-    width: 85%;
-    will-change: transform, width, height, border-radius;
-}
-.cinematic-enabled .cinematic-panel-content {
-    height: 100%;
-    min-height: 0;
-}
-.cinematic-enabled .cinematic-device-wrap {
-    will-change: transform, opacity;
-}
-.cinematic-enabled .cinematic-cta {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 40px 20px 60px;
-}
-.cinematic-enabled .cinematic-footer {
-    position: absolute;
-    z-index: 20;
-    inset: auto 24px 22px;
-    justify-content: space-between;
-    margin: 0;
-}
-.cinematic-enabled .cinematic-footer > span {
-    display: block;
-    letter-spacing: 0.15em;
-}
 .cinematic-footer > span span {
     margin-left: 12px;
     color: var(--yellow);
-}
-.cinematic-enabled .cinematic-progress {
-    display: block;
-    position: absolute;
-    inset: auto 0 0;
-    height: 2px;
-    background: var(--line);
-    z-index: 20;
 }
 .cinematic-progress > span {
     display: block;
@@ -561,6 +455,8 @@
     .cinematic-panel {
         width: 100%;
         border-radius: 28px;
+        background: var(--surface);
+        box-shadow: none;
     }
     .cinematic-panel-content {
         display: flex;
@@ -597,7 +493,7 @@
         display: none;
     }
     .cinematic-copy .eyebrow {
-        font-size: 8px;
+        font-size: 12px;
     }
     .cinematic-copy p {
         display: none;
@@ -607,10 +503,6 @@
     }
     .cinematic-badge-list {
         right: -45px;
-    }
-    .cinematic-enabled .cinematic-stage {
-        top: 72px;
-        height: calc(100svh - 72px);
     }
     .cinematic-intro h2 {
         font-size: clamp(35px, 8.4vw, 60px);
@@ -628,7 +520,7 @@
         font-size: clamp(34px, 9.4vw, 58px);
     }
     .cinematic-cta .eyebrow {
-        font-size: 8px;
+        font-size: 12px;
     }
     .cinematic-cta > div {
         gap: 12px;
@@ -638,24 +530,11 @@
     .cinematic-cta .button {
         padding: 15px 20px;
     }
-    .cinematic-enabled .cinematic-footer {
-        left: 16px;
-        right: 16px;
-        bottom: 18px;
-        font-size: 8px;
-    }
 }
 @media (prefers-reduced-motion: reduce) {
     .cinematic-cta .button {
         transition: none;
     }
-}
-.cinematic-enabled .cinematic-panel {
-    z-index: 2;
-    pointer-events: none;
-}
-.cinematic-enabled .cinematic-cta {
-    z-index: 1;
 }
 .cinematic-intro h2 > span {
     display: inline-block;
@@ -666,27 +545,7 @@
     width: auto;
     min-width: 190px;
 }
-.cinematic-stage:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 15;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h200v200H0z'/%3E%3C/svg%3E");
-}
 @media (max-height: 650px) {
-    .cinematic-enabled .cinematic-intro h2 {
-        font-size: clamp(30px, 6vw, 60px);
-        margin: 16px 0;
-    }
-    .cinematic-enabled .cinematic-intro p {
-        font-size: 12px;
-    }
-    .cinematic-enabled .cinematic-cta {
-        padding: 22px 20px 50px;
-    }
     .cinematic-cta h3 {
         font-size: clamp(28px, 4.5vw, 40px);
         margin: 14px 0;

@@ -1,50 +1,23 @@
-/* Duas faixas horizontais inspiradas no Marquee 01 enviado pelo usuário. */
 .game-review-marquee {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    margin: 24px 0;
     min-width: 0;
-    overflow: hidden;
-    padding: 8px 0;
-    margin: 20px 0;
-}
-.game-review-marquee-lane {
-    overflow: hidden;
-    padding: 2px 0;
-    mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
-}
-.game-review-marquee-track {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-    animation: game-reviews-drift var(--marquee-duration, 32s) linear infinite;
-    will-change: transform;
-}
-.game-review-marquee-lane.reverse .game-review-marquee-track {
-    animation-direction: reverse;
-}
-.game-review-marquee-group {
-    display: flex;
-    gap: 16px;
-    flex-shrink: 0;
 }
 .game-review-marquee-card.community-review {
     position: relative;
-    width: 320px;
+    width: 100%;
     flex: 0 0 320px;
     min-height: 218px;
     padding: 20px;
     border: 1px solid #ffffff20;
     border-radius: 15px;
-
     display: flex;
     flex-direction: column;
     gap: 11px;
-
     background: var(--surface);
-
     border-color: var(--border-soft);
-
     box-shadow: none;
 }
 .game-review-marquee-author {
@@ -146,76 +119,31 @@
     outline: 2px solid var(--yellow);
     outline-offset: 4px;
 }
-.game-review-marquee.is-paused .game-review-marquee-track {
-    animation-play-state: paused;
-}
-.game-review-marquee.is-static .game-review-marquee-lane {
-    overflow: visible;
-    mask-image: none;
-}
-.game-review-marquee.is-static .game-review-marquee-track {
-    display: block;
-    width: auto;
-    animation: none;
-    transform: none;
-    will-change: auto;
-}
-.game-review-marquee.is-static .game-review-marquee-group {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 16px;
-}
-.game-review-marquee.is-static .game-review-marquee-group[aria-hidden='true'] {
-    display: none;
-}
-.game-review-marquee.is-static .game-review-marquee-card {
-    width: 100%;
-    min-width: 0;
-}
-#pause-game-reviews {
-    margin-left: auto;
-}
-@keyframes game-reviews-drift {
-    to {
-        transform: translateX(calc(-50% - 8px));
-    }
-}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .game-review-marquee-card.community-review {
         transition:
             border-color 0.2s,
             box-shadow 0.2s;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .game-review-marquee-card.community-review:hover {
         border-color: #ffd21f55;
-        box-shadow: 0 6px 25px #ffd21f0a;
+        box-shadow: none;
     }
 }
 @media (max-width: 560px) {
     .game-review-marquee-card.community-review {
-        width: 280px;
+        width: 100%;
         flex-basis: 280px;
         padding: 18px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .game-review-marquee {
         gap: 12px;
     }
-    #pause-game-reviews {
-        margin-left: 0;
-    }
-}
-html[data-presentation-motion='reduced'] .game-review-marquee-track {
-    animation: none;
 }

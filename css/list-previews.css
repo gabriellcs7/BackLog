@@ -1,0 +1,55 @@
+/* Direct list previews: actual covers, list metadata and progress. */
+.game-list-card.collection-list-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--surface);
+}
+.collection-list-preview {
+    display: grid;
+    grid-template-columns: repeat(var(--preview-count, 6), minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.collection-list-preview img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+}
+.collection-list-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.collection-list-title:hover {
+    color: var(--yellow);
+}
+.collection-list-card > .social-small {
+    margin: 8px 0 16px;
+    line-height: 1.6;
+}
+.collection-list-description {
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 16px 0 0;
+}
+.collection-list-card .social-actions {
+    flex-wrap: wrap;
+    margin-top: 16px;
+    gap: 8px;
+}
+#all-profile-lists {
+    align-items: start;
+    gap: 24px;
+}

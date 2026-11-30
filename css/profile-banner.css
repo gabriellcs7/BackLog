@@ -8,7 +8,7 @@
     isolation: isolate;
     border: 1px solid #9da87535;
     border-radius: 22px;
-    background: #171e15;
+    background: var(--surface);
     box-shadow: 0 18px 60px #0002;
 }
 .profile-banner-v2.has-profile-banner::before {
@@ -21,11 +21,8 @@
     border: 0;
     border-radius: 0;
     overflow: hidden;
-
     background: var(--surface);
-
     border-color: var(--border-soft);
-
     box-shadow: none;
 }
 .profile-banner-v2:not(.has-profile-banner) .profile-banner-art {
@@ -67,13 +64,10 @@
     flex: none;
     border: 5px solid #171e15;
     border-radius: 50%;
-
-    box-shadow: 0 0 0 1px #b4be7b42;
+    box-shadow: none;
     color: #f0efcc;
     font-size: 45px;
-
     background: var(--surface-raised);
-
     border-color: var(--surface);
 }
 .profile-banner-v2 .profile-banner-copy {
@@ -81,8 +75,8 @@
     min-width: 0;
 }
 .profile-banner-v2 .profile-banner-copy .eyebrow {
-    font-size: 8px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    letter-spacing: 0;
     color: #dbcf68;
 }
 .player-profile .profile-banner-v2 h1 {
@@ -197,9 +191,7 @@ html[data-presentation-motion='full'] .profile-banner-v2 .profile-banner-credit 
         width: 90px;
         height: 90px;
         font-size: 36px;
-
         background: var(--surface-raised);
-
         border-color: var(--surface);
     }
     .profile-banner-v2 .profile-details {
@@ -215,20 +207,14 @@ html[data-presentation-motion='full'] .profile-banner-v2 .profile-banner-credit 
 @media (max-width: 560px) {
     .player-profile .profile-header.profile-banner-v2 {
         border-radius: 18px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .profile-banner-v2 .profile-banner-art {
         height: 230px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .profile-banner-v2:not(.has-profile-banner) .profile-banner-art {
@@ -243,9 +229,7 @@ html[data-presentation-motion='full'] .profile-banner-v2 .profile-banner-credit 
         margin-top: -45px;
         width: 88px;
         height: 88px;
-
         background: var(--surface-raised);
-
         border-color: var(--surface);
     }
     .profile-banner-v2 .profile-banner-copy {
@@ -293,11 +277,8 @@ html[data-presentation-motion='full'] .profile-banner-v2 .profile-banner-credit 
 }
 .profile-banner-v2 .profile-banner-art {
     z-index: 0;
-
     background: var(--surface);
-
     border-color: var(--border-soft);
-
     box-shadow: none;
 }
 /* A prévia fica na linha imediatamente abaixo dos dois contadores. */

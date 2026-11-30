@@ -72,7 +72,7 @@
     font-size: 11px;
     color: var(--text);
     border: 0;
-    background: #1a2116;
+    background: var(--surface);
 }
 .date-calendar-selectors select {
     max-width: 113px;
@@ -108,13 +108,13 @@
     background: #ffd21f12;
 }
 .date-calendar-day[aria-current='date'] {
-    box-shadow: inset 0 0 0 1px #ffd21f55;
+    box-shadow: none;
     color: var(--yellow);
 }
 .date-calendar-day[aria-pressed='true'] {
     background: var(--yellow);
     color: #19200e;
-    font-weight: 700;
+    font-weight: 600;
 }
 .date-calendar button:disabled {
     opacity: 0.25;

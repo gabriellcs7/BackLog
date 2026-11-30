@@ -18,8 +18,8 @@
     gap: 20px;
 }
 .story-section-head .eyebrow {
-    font-size: 10px;
-    letter-spacing: 2.4px;
+    font-size: 12px;
+    letter-spacing: 0;
 }
 .story-section-head p {
     font-size: 16px;
@@ -54,7 +54,7 @@
     position: relative;
     overflow: hidden;
     border-radius: 18px;
-    background: #181d15;
+    background: var(--surface);
     flex: none;
     border: 1px solid #ffffff20;
 }
@@ -108,14 +108,14 @@
     right: 0;
     top: 50%;
     height: 1px;
-    background: #454936;
+    background: var(--surface-raised);
 }
 .story-line i {
     display: block;
     width: 8%;
     height: 100%;
     background: #ffdc19;
-    box-shadow: 0 0 13px #ffdc1935;
+    box-shadow: none;
 }
 .story-line:before,
 .story-line:after {
@@ -197,7 +197,7 @@
     background: #ffdc19;
     left: -4px;
     top: 16px;
-    box-shadow: 0 0 18px #ffdc1920;
+    box-shadow: none;
 }
 .bottom .story-dot {
     top: auto;
@@ -249,7 +249,7 @@
 .story-meter {
     height: 2px;
     flex: 1;
-    background: #31372a;
+    background: var(--surface-raised);
 }
 .story-meter i {
     display: block;
@@ -279,7 +279,7 @@
         line-height: 1.5;
     }
     .story-section-head .eyebrow {
-        font-size: 8px;
+        font-size: 12px;
     }
     .story-hint {
         font-size: 0;

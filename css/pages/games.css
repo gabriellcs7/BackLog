@@ -12,7 +12,7 @@
     right: 0;
     width: 60%;
     height: 100%;
-    background: radial-gradient(ellipse at top right, #66703325, transparent 70%);
+    background: var(--surface);
     z-index: -1;
 }
 
@@ -57,7 +57,7 @@
 
 .catalog-mark {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.15;
     letter-spacing: -1px;
     color: #656e4d;
@@ -98,7 +98,7 @@
 }
 
 .filter-tab.selected {
-    background: #2a301e;
+    background: var(--surface-raised);
     border-color: #454f30;
     color: var(--yellow);
 }
@@ -122,7 +122,7 @@
 
 .catalog-selects select {
     color: #d3dac4;
-    background: #1c2116;
+    background: var(--surface);
     border: 1px solid #3c452d;
     border-radius: 6px;
     padding: 10px;
@@ -451,7 +451,7 @@
     background: var(--yellow);
     color: #151614;
     border-color: var(--yellow);
-    font-weight: 700;
+    font-weight: 600;
 }
 #results-heading {
     scroll-margin-top: 110px;

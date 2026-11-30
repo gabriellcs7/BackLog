@@ -61,7 +61,7 @@
 }
 .insights-year select {
     border: 1px solid #ffda1630;
-    background: #242b1c;
+    background: var(--surface);
     color: #f0f4e5;
     padding: 12px 17px;
     border-radius: 12px;
@@ -78,8 +78,7 @@
     position: relative;
     border: 1px solid #ffffff18;
     border-radius: 16px;
-    background:
-        radial-gradient(circle at var(--x, 80%) var(--y, 0%), #d8d2600b, transparent 65%), #1a2017;
+    background: var(--surface);
 }
 .insights-tile {
     padding: 18px 20px;
@@ -257,7 +256,7 @@
     position: absolute;
     inset: 14px;
     border-radius: 50%;
-    background: #1a2017;
+    background: var(--surface);
 }
 .insights-donut-center {
     position: absolute;
@@ -681,7 +680,7 @@
 
 .insights-donut-center > a {
     font-size: 27px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -1px;
     color: #f1f4e9;
 }

@@ -30,7 +30,7 @@
     border-radius: 24px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(ellipse at 72% 34%, #919d4415, transparent 55%), #181e15;
+    background: var(--surface);
 }
 .swipe-discover-paths {
     position: absolute;
@@ -148,7 +148,7 @@
     overflow: hidden;
     border: 1px solid #ffffff45;
     box-shadow: 0 19px 45px #0005;
-    background: #222a1c;
+    background: var(--surface);
     transform-origin: 50% 85%;
     touch-action: pan-y pinch-zoom;
     user-select: none;
@@ -242,7 +242,7 @@
     height: 48px;
     border: 1px solid #ffffff25;
     border-radius: 50%;
-    background: #20271a;
+    background: var(--surface);
     color: #becbae;
     font-size: 24px;
     box-shadow: 0 4px 16px #0003;
@@ -251,7 +251,6 @@
         border-color 0.2s;
 }
 .swipe-discover-action:hover {
-    transform: translateY(-3px);
     border-color: #ffda1670;
 }
 .swipe-discover-action.swipe-discover-want {
@@ -515,7 +514,7 @@ html[data-presentation-motion='reduced'] .swipe-discover-action {
 
 .swipe-discover-back {
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--yellow);
 }
 

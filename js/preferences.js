@@ -4,8 +4,6 @@
     const key = 'backlog:preferences:v1',
         defaults = {
             language: 'en',
-            background: true,
-            cardGlow: true,
             publicLists: false,
             notificationLikes: true,
             notificationComments: true,
@@ -33,8 +31,6 @@
         const html = document.documentElement;
         html.lang = value.language;
         html.dataset.siteLanguage = value.language;
-        html.dataset.background = String(value.background);
-        html.dataset.cardGlow = String(value.cardGlow);
     }
     function emit(previous) {
         apply();

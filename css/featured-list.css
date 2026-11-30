@@ -16,9 +16,6 @@
 .featured-list-control[aria-pressed='true'] svg {
     transform: rotate(-12deg);
 }
-.featured-list-control:hover svg {
-    transform: translateY(-2px) rotate(-12deg);
-}
 @media (prefers-reduced-motion: reduce) {
     .featured-list-control svg {
         transition: none;

@@ -74,7 +74,7 @@
     padding: 11px 13px;
     border: 1px solid #ffffff28;
     border-radius: 7px;
-    background: #191c17;
+    background: var(--surface);
     color: var(--text);
     font: inherit;
     font-size: 12px;
@@ -151,7 +151,7 @@
 }
 .diary-game-title {
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.5;
 }
 .diary-game-title:hover {

@@ -20,9 +20,7 @@
     position: absolute;
     border: 1px solid #ffdb20;
     border-radius: 14px;
-    box-shadow:
-        0 0 0 200vmax #050805c9,
-        0 0 35px #ffda1630;
+    box-shadow: none;
     pointer-events: none;
     transition:
         left 0.25s,

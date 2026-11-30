@@ -13,7 +13,7 @@
     border: 1px solid #c5d2952e;
     border-radius: 12px;
     overflow: hidden;
-    background: #10160f;
+    background: var(--surface);
     text-decoration: none;
     color: var(--text);
 }
@@ -99,9 +99,6 @@ html[data-presentation-motion='full'] .review-link-preview {
     transition:
         border-color 0.2s,
         transform 0.2s;
-}
-html[data-presentation-motion='full'] .review-link-preview:hover {
-    transform: translateY(-2px);
 }
 @media (max-width: 560px) {
     .review-link-preview {

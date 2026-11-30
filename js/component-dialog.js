@@ -65,12 +65,6 @@
             document.body.style.overflow = previousOverflow;
             opener?.isConnected && opener.focus({ preventScroll: true });
         });
-        dialog.addEventListener('pointermove', (event) => {
-            if (window.BacklogPreferences?.get().cardGlow === false) return;
-            const r = dialog.getBoundingClientRect();
-            dialog.style.setProperty('--dialog-x', event.clientX - r.left + 'px');
-            dialog.style.setProperty('--dialog-y', event.clientY - r.top + 'px');
-        });
         return { open, close };
     }
     window.BacklogComponentDialog = { mount };

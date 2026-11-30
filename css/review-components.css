@@ -2,7 +2,7 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     overflow: hidden;
-    background: #121710;
+    background: var(--surface);
 }
 .rich-review-editor:focus-within {
     border-color: #ffd21f85;
@@ -115,6 +115,7 @@
     max-height: none;
 }
 .expandable-body.home-review-copy {
+    min-height: 0;
     display: block;
     -webkit-line-clamp: unset;
 }

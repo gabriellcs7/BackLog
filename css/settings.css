@@ -14,11 +14,8 @@
     overflow: hidden;
     border: 1px solid #ffffff20;
     border-radius: 24px;
-
     background: var(--surface);
-
     border-color: var(--border-soft);
-
     box-shadow: none;
 }
 .settings-hero h1 {
@@ -47,7 +44,7 @@
     height: 6px;
     border-radius: 50%;
     background: #bfd18c;
-    box-shadow: 0 0 12px #bfd18c35;
+    box-shadow: none;
 }
 .settings-saved.is-temporary {
     color: #efd17d;
@@ -157,16 +154,11 @@
 .settings-card {
     border: 1px solid #ffffff1c;
     border-radius: 20px;
-
     scroll-margin-top: 115px;
     min-width: 0;
-
     padding: 24px;
-
     background: var(--surface);
-
     border-color: var(--border-soft);
-
     box-shadow: none;
 }
 .settings-section-heading {
@@ -219,9 +211,7 @@
 }
 .settings-language[aria-pressed='true'] {
     border-color: #ffd21f99;
-
     background: var(--surface-raised);
-
     box-shadow: none;
 }
 .language-monogram {
@@ -323,7 +313,7 @@
 }
 .settings-switch[aria-checked='true'] > span {
     transform: translateX(20px);
-    background: #1a210f;
+    background: var(--surface);
 }
 .settings-footnote {
     margin: 6px 0 0;
@@ -475,14 +465,8 @@ html[data-presentation-motion='full'] .settings-profile-links a {
         box-shadow 0.2s,
         transform 0.2s;
 }
-html[data-presentation-motion='full'] .settings-language:hover {
-    transform: translateY(-2px);
-}
 html[data-presentation-motion='full'] .settings-hero-art img {
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art img {
-    transform: rotate(calc((var(--cover-index) - 1.5) * 10deg)) translateY(-5px);
 }
 @media (max-width: 1000px) {
     .settings-layout {
@@ -491,11 +475,8 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
     }
     .settings-card {
         padding: 24px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .settings-hero-art {
@@ -517,11 +498,8 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
         min-height: 210px;
         gap: 8px;
         margin-bottom: 25px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .settings-hero-art {
@@ -557,36 +535,25 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
     }
     .settings-card {
         scroll-margin-top: 145px;
-
         padding: 24px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
 }
 @media (max-width: 480px) {
     .settings-card {
         border-radius: 16px;
-
         padding: 24px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .settings-hero {
         padding: 25px 20px;
         border-radius: 18px;
-
         background: var(--surface);
-
         border-color: var(--border-soft);
-
         box-shadow: none;
     }
     .settings-hero h1 {
@@ -659,18 +626,17 @@ html[data-presentation-motion='full'] .settings-hero:hover .settings-hero-art im
 .settings-profile-links button:hover {
     background: #ffd21f0b;
     border-color: #ffd21f70;
-    transform: translateY(-2px);
 }
 .settings-profile-preview {
     margin: 22px 0;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 16px;
-    background: #171e15;
+    background: var(--surface);
 }
 .settings-preview-art {
     height: 150px;
-    background: radial-gradient(ellipse at top right, #5d703f, #1b2518);
+    background: var(--surface);
 }
 .settings-preview-art img {
     width: 100%;

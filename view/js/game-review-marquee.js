@@ -1,34 +1,13 @@
-/* Adaptação local do Marquee 01 enviado: reviews reais, sem dependências React. */
+/* Community reviews remain still, unique and fully interactive. */
 (() => {
     'use strict';
     const ui = window.BacklogUI,
         account = window.BacklogAccount,
         api = window.BacklogCommunity,
         el = ui.element;
-    const root = document.querySelector('#community-feed'),
-        controls = document.querySelector('#refresh-community')?.parentElement;
-    if (!root || !controls) return;
-    const pause = el('button', 'social-button social-button-quiet', 'Pause animation');
-    pause.id = 'pause-game-reviews';
-    pause.type = 'button';
-    pause.hidden = true;
-    controls.append(pause);
-    let rows = [],
-        paused = false,
-        hovered = false,
-        focused = false,
-        visible = true;
-    const device = matchMedia('(prefers-reduced-motion:reduce)'),
-        pending = new Set();
-    const reduced = () => window.BacklogMotion?.matches ?? device.matches;
-    function configure() {
-        const still = paused || reduced() || rows.length < 3;
-        root.classList.toggle('is-static', still);
-        root.classList.toggle('is-paused', hovered || focused || document.hidden || !visible);
-        pause.hidden = rows.length < 3 || reduced();
-        pause.textContent = paused ? 'Resume animation' : 'Pause animation';
-        pause.setAttribute('aria-pressed', String(paused));
-    }
+    const root = document.querySelector('#community-feed');
+    if (!root) return;
+    const pending = new Set();
     function card(review, duplicate = false) {
         const article = el('article', 'game-review-marquee-card community-review');
         if (!duplicate) article.id = 'review-' + review.id;
@@ -146,74 +125,15 @@
         return article;
     }
     function clear() {
-        rows = [];
-        root.classList.remove('game-review-marquee', 'is-static', 'is-paused');
-        pause.hidden = true;
+        root.replaceChildren();
+        root.classList.remove('game-review-marquee');
     }
     function render(reviews) {
         clear();
-        root.replaceChildren();
-        rows = [...new Map(reviews.map((review) => [review.id, review])).values()];
+        const rows = [...new Map(reviews.map((review) => [review.id, review])).values()];
         if (!rows.length) return;
         root.classList.add('game-review-marquee');
-        const chunks =
-            rows.length >= 6
-                ? [
-                      rows.slice(0, Math.ceil(rows.length / 2)),
-                      rows.slice(Math.ceil(rows.length / 2)),
-                  ]
-                : [rows];
-        chunks.forEach((chunk, index) => {
-            const lane = el('div', 'game-review-marquee-lane' + (index ? ' reverse' : '')),
-                track = el('div', 'game-review-marquee-track');
-            track.style.setProperty('--marquee-duration', Math.max(24, chunk.length * 8) + 's');
-            for (let repeat = 0; repeat < (rows.length >= 3 ? 2 : 1); repeat++) {
-                const group = el('div', 'game-review-marquee-group');
-                if (repeat) group.setAttribute('aria-hidden', 'true');
-                chunk.forEach((review) => group.append(card(review, Boolean(repeat))));
-                track.append(group);
-            }
-            lane.append(track);
-            root.append(lane);
-        });
-        configure();
+        for (const review of rows) root.append(card(review));
     }
-    pause.addEventListener('click', () => {
-        paused = !paused;
-        configure();
-    });
-    root.addEventListener('pointerenter', () => {
-        hovered = true;
-        configure();
-    });
-    root.addEventListener('pointerleave', () => {
-        hovered = false;
-        configure();
-    });
-    // Ao navegar por teclado, todos os cards originais ficam visíveis e acessíveis.
-    root.addEventListener('focusin', (event) => {
-        focused = true;
-        if (event.target.matches(':focus-visible')) {
-            paused = true;
-        }
-        configure();
-    });
-    root.addEventListener('focusout', () => {
-        queueMicrotask(() => {
-            focused = root.contains(document.activeElement);
-            configure();
-        });
-    });
-    device.addEventListener('change', configure);
-    document.addEventListener('visibilitychange', configure);
-    if ('IntersectionObserver' in window)
-        new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            configure();
-        }).observe(root);
-    document.addEventListener('DOMContentLoaded', () => {
-        window.BacklogMotion?.addEventListener('change', configure);
-        configure();
-    });
     window.BacklogGameReviewMarquee = { render, clear };
 })();

@@ -1,0 +1,89 @@
+/* Inspirado na Resizable Navbar da Aceternity; mantém a navegação do BackLog. */
+.site-header.resizable-header {
+    position: sticky;
+    top: 0;
+    height: 88px;
+    padding-block: 0;
+}
+.resizable-header .navbar {
+    border: 1px solid transparent;
+}
+.resizable-header.is-compact {
+    padding-top: 10px;
+    background: transparent;
+    border-bottom-color: transparent;
+}
+.resizable-header.is-compact .navbar {
+    height: 68px;
+    padding-inline: 20px;
+    border-color: #454b37;
+    border-radius: 18px;
+    background: #191d17fa;
+    box-shadow: 0 10px 30px #0005;
+    gap: 22px;
+}
+.resizable-header.is-compact .brand {
+    width: 166px;
+}
+.resizable-header.is-compact .nav-search {
+    flex: 1 1 180px;
+    max-width: 290px;
+}
+.resizable-header.is-compact .nav-links .active::after {
+    bottom: -23px;
+}
+@media (min-width: 1280px) {
+    .resizable-header.is-compact .navbar {
+        width: min(1180px, calc(100% - 120px));
+    }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+    .resizable-header.is-compact .navbar {
+        padding-inline: 12px;
+        gap: 16px;
+    }
+    .resizable-header.is-compact .brand {
+        width: 140px;
+    }
+    .resizable-header.is-compact .nav-links {
+        gap: 15px;
+    }
+}
+@media (max-width: 800px) {
+    .site-header.resizable-header {
+        height: 122px;
+    }
+    .resizable-header.is-compact {
+        padding-top: 6px;
+    }
+    .resizable-header.is-compact .navbar {
+        height: 110px;
+        width: calc(100% - 24px);
+        padding: 9px 12px;
+        gap: 8px 12px;
+        border-radius: 15px;
+    }
+    .resizable-header.is-compact .brand {
+        width: 144px;
+    }
+    .resizable-header.is-compact .nav-search {
+        flex: 0 0 100%;
+        max-width: none;
+    }
+    .resizable-header.is-compact .nav-links {
+        top: 116px;
+    }
+}
+html[data-presentation-motion='full'] .resizable-header,
+html[data-presentation-motion='full'] .resizable-header .navbar,
+html[data-presentation-motion='full'] .resizable-header .brand {
+    transition:
+        width 260ms ease,
+        height 260ms ease,
+        padding 260ms ease,
+        background-color 260ms ease,
+        border-color 260ms ease,
+        border-radius 260ms ease,
+        box-shadow 260ms ease,
+        gap 260ms ease;
+}

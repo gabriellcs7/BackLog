@@ -70,7 +70,7 @@
     }
     $('#profile-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#edit-profile-feedback'), async () => {
+        action(event.submitter, $('#edit-profile-feedback'), async (confirmSaved) => {
             await account.saveProfile(
                 $('#display-name').value,
                 $('#profile-bio-input').value,
@@ -81,6 +81,7 @@
                     platform: $('#profile-platform-input').value,
                 }
             );
+            await confirmSaved?.();
             $('#profile-dialog').close();
             note('Profile saved.');
             render();
@@ -196,8 +197,9 @@
     }
     $('#profile-banner-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#profile-banner-feedback'), async () => {
+        action(event.submitter, $('#profile-banner-feedback'), async (confirmSaved) => {
             await account.saveProfileBanner(bannerSelect.value || null);
+            await confirmSaved?.();
             $('#profile-banner-dialog').close();
             note('Profile banner saved.');
         });
@@ -401,8 +403,9 @@
 
     $('#favorites-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#favorites-feedback'), async () => {
+        action(event.submitter, $('#favorites-feedback'), async (confirmSaved) => {
             await account.saveFavorites([...favoriteDraft]);
+            await confirmSaved?.();
             $('#favorites-dialog').close();
             await render();
 

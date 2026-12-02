@@ -232,7 +232,7 @@
     }
     $('#profile-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#edit-profile-feedback'), async () => {
+        action(event.submitter, $('#edit-profile-feedback'), async (confirmSaved) => {
             await account.saveProfile(
                 $('#display-name').value,
                 $('#profile-bio-input').value,
@@ -243,6 +243,7 @@
                     platform: $('#profile-platform-input').value,
                 }
             );
+            await confirmSaved?.();
             $('#profile-dialog').close();
             note('Profile saved.');
             await render();
@@ -311,8 +312,9 @@
     }
     $('#profile-banner-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#profile-banner-feedback'), async () => {
+        action(event.submitter, $('#profile-banner-feedback'), async (confirmSaved) => {
             await account.saveProfileBanner(bannerSelect.value || null);
+            await confirmSaved?.();
             $('#profile-banner-dialog').close();
             note('Profile banner saved.');
         });
@@ -513,8 +515,9 @@
     $('#choose-favorites').addEventListener('click', openFavorites);
     $('#favorites-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#favorites-feedback'), async () => {
+        action(event.submitter, $('#favorites-feedback'), async (confirmSaved) => {
             await account.saveFavorites([...favoriteDraft]);
+            await confirmSaved?.();
             $('#favorites-dialog').close();
             await render();
             $('#choose-favorites').focus();
@@ -702,7 +705,7 @@
     });
     $('#list-form').addEventListener('submit', (event) => {
         event.preventDefault();
-        action(event.submitter, $('#list-feedback'), async () => {
+        action(event.submitter, $('#list-feedback'), async (confirmSaved) => {
             await account.saveList({
                 id: $('#list-id').value || null,
                 name: $('#list-name').value,
@@ -712,6 +715,7 @@
                 is_ranked: $('#list-ranked').checked,
                 gameIds: [...selected],
             });
+            await confirmSaved?.();
             $('#list-dialog').close();
             await render();
             $('#new-list').focus();

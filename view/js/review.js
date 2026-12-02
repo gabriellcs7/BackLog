@@ -147,11 +147,15 @@
     });
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (form.inert) return;
         if (rating() === null && !text.value.trim()) {
             feedback.textContent = 'Choose a rating or write a review before saving.';
             radios[0].focus();
             return;
         }
+        const savingButton = form.querySelector('button[type="submit"]');
+        const saveState = window.BacklogUI.buttonState(savingButton);
+        feedback.classList.remove('save-result-success');
         try {
             form.inert = true;
             const savingOwner = window.BacklogAccount?.user?.id || 'local';
@@ -163,16 +167,19 @@
                 spoiler.checked,
                 gameHeart.getAttribute('aria-pressed') === 'true'
             );
+            await saveState.success();
             render();
             feedback.textContent = saved.statusWarning
                 ? 'Review saved to your diary. Could not update your collection in this browser.'
                 : window.BacklogAccount?.user
                   ? 'Your public review has been saved to your diary.'
                   : 'Your review has been saved to your diary.';
+            feedback.classList.add('save-result-success');
             document.querySelector('#edit-review').focus();
             if ((window.BacklogAccount?.user?.id || 'local') === savingOwner)
                 window.BacklogClickSpark?.burst(document.querySelector('#review-saved-rating'));
         } catch (error) {
+            saveState.clear();
             feedback.textContent = error.message?.includes('latest database update')
                 ? error.message
                 : 'Could not save your review. Check your connection or browser storage and try again.';

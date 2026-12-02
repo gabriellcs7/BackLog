@@ -1,0 +1,77 @@
+/* Estado visual ligado à operação real; preserva o texto e a cor do botão. */
+.stateful-save {
+    position: relative;
+    min-width: 128px;
+}
+.stateful-save .save-state-original {
+    visibility: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.stateful-save .save-state-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--save-state-color);
+    white-space: nowrap;
+    font: inherit;
+}
+.stateful-save .save-state-content::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    box-sizing: border-box;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    opacity: 0.85;
+}
+.stateful-save[data-save-state='success'] .save-state-content::before {
+    width: 13px;
+    height: 8px;
+    border: 0;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    border-radius: 0;
+    transform: translateY(-2px) rotate(-45deg);
+}
+.save-result-success:not(:empty)::before {
+    content: '✓';
+    display: inline-grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    margin-right: 8px;
+    border: 1px solid #8eb76566;
+    border-radius: 50%;
+    color: #c4e0a0;
+    background: #8eb76512;
+}
+html[data-presentation-motion='full']
+    .stateful-save[data-save-state='saving']
+    .save-state-content::before {
+    animation: save-spin 800ms linear infinite;
+}
+html[data-presentation-motion='full'] .stateful-save[data-save-state='success'] .save-state-content,
+html[data-presentation-motion='full'] .save-result-success:not(:empty)::before {
+    animation: save-confirm 280ms ease-out both;
+}
+@keyframes save-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes save-confirm {
+    from {
+        opacity: 0;
+        scale: 0.85;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}

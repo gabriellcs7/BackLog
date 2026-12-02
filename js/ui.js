@@ -89,12 +89,69 @@
         }
         return group;
     }
+    const saveAnimations = new WeakMap();
+    function buttonState(button) {
+        saveAnimations.get(button)?.();
+        const originalBusy = button.getAttribute('aria-busy');
+        const content = element('span', 'save-state-content');
+        content.dataset.noTranslate = '';
+        content.setAttribute('aria-hidden', 'true');
+        button.style.setProperty('--save-state-color', getComputedStyle(button).color);
+        const original = element('span', 'save-state-original');
+        original.append(...button.childNodes);
+        button.append(original, content);
+        button.classList.add('stateful-save');
+        let timer;
+        function clear() {
+            clearTimeout(timer);
+            button.removeAttribute('data-save-state');
+            button.classList.remove('stateful-save');
+            button.style.removeProperty('--save-state-color');
+            if (originalBusy === null) button.removeAttribute('aria-busy');
+            else button.setAttribute('aria-busy', originalBusy);
+            original.replaceWith(...original.childNodes);
+            content.remove();
+            window.removeEventListener('backlog-language-change', label);
+            saveAnimations.delete(button);
+        }
+        function label() {
+            const text = button.dataset.saveState === 'success' ? 'Saved' : 'Saving…';
+            content.textContent = window.BacklogI18n?.t(text) || text;
+        }
+        button.dataset.saveState = 'saving';
+        button.setAttribute('aria-busy', 'true');
+        window.addEventListener('backlog-language-change', label);
+        label();
+        saveAnimations.set(button, clear);
+        return {
+            success() {
+                if (saveAnimations.get(button) !== clear) return;
+                if (button.dataset.saveState === 'success') return;
+                button.dataset.saveState = 'success';
+                button.setAttribute('aria-busy', 'false');
+                label();
+                timer = setTimeout(clear, 1600);
+                if (window.BacklogMotion && !window.BacklogMotion.matches)
+                    return new Promise((resolve) => setTimeout(resolve, 550));
+            },
+            clear,
+        };
+    }
     async function action(button, feedback, task) {
+        if (button.disabled) return;
+        const save = button.closest(
+            '#profile-form, #profile-banner-form, #favorites-form, #list-form'
+        )
+            ? buttonState(button)
+            : null;
         button.disabled = true;
         feedback.textContent = '';
         try {
-            return await task();
+            const result = await task(save?.success);
+            save?.success();
+            return result;
         } catch (error) {
+            save?.clear();
             feedback.textContent = error.message || 'Something went wrong. Please try again.';
         } finally {
             button.disabled = false;
@@ -141,6 +198,7 @@
         href,
         reviewHref,
         action,
+        buttonState,
         reviewOrdinal,
         date: (value) =>
             new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value)),

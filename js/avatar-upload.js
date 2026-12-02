@@ -13,13 +13,22 @@
     const zone = el('button', 'avatar-upload-dropzone');
     zone.type = 'button';
     zone.setAttribute('aria-label', 'Choose or drop a profile photo');
-    const graphic = el('span', 'avatar-upload-icon', '↥'),
+    const graphic = el('span', 'avatar-upload-icon'),
         copy = el('span', 'avatar-upload-copy');
-    copy.append(el('strong', '', 'Drop your photo here'), el('small', '', 'or choose a file'));
+    graphic.setAttribute('aria-hidden', 'true');
+    graphic.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5"/></svg>';
+    const heading = el('strong', '', 'Drop your photo here'),
+        hint = el('small', '', 'or choose a file'),
+        types = el('span', 'avatar-upload-types', 'JPG, PNG or WebP · up to 5 MB'),
+        layers = el('span', 'avatar-upload-layers');
+    layers.setAttribute('aria-hidden', 'true');
+    layers.append(el('span'), el('span'));
+    copy.append(heading, hint, types);
     const file = el('span', 'avatar-upload-file');
     file.hidden = true;
     file.dataset.noTranslate = '';
-    zone.append(graphic, copy);
+    zone.append(layers, graphic, copy);
     field.append(zone, file);
     zone.addEventListener('click', (event) => {
         event.preventDefault();
@@ -69,10 +78,36 @@
         if (event.detail.status === 'reset') {
             file.hidden = true;
             file.textContent = '';
+            zone.classList.remove('has-photo');
+            graphic.querySelector('img')?.remove();
+            heading.textContent = 'Drop your photo here';
+            hint.textContent = 'or choose a file';
             leave();
             return;
         }
         if (event.detail.status === 'ready') {
+            zone.classList.add('has-photo');
+            heading.textContent = 'Photo ready for your profile';
+            hint.textContent = 'Choose another photo';
+            const preview = document.getElementById('photo-preview');
+            function thumbnail() {
+                const source = preview?.querySelector('img');
+                if (!source) return;
+                graphic.querySelector('img')?.remove();
+                const img = el('img');
+                img.src = source.src;
+                img.alt = '';
+                graphic.append(img);
+            }
+            thumbnail();
+            if (preview) {
+                const observer = new MutationObserver(() => {
+                    thumbnail();
+                    observer.disconnect();
+                });
+                observer.observe(preview, { childList: true, subtree: true });
+                setTimeout(() => observer.disconnect(), 1500);
+            }
             file.hidden = false;
             file.textContent =
                 event.detail.name +

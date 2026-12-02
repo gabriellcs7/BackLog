@@ -16,24 +16,50 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 13px;
     width: 100%;
-    min-height: 105px;
+    min-height: 164px;
     margin-top: 10px;
-    padding: 18px;
+    padding: 24px;
     border: 1px dashed #a4af7b66;
     border-radius: 13px;
-    background: linear-gradient(145deg, #252e1c70, #151c1280);
+    background-color: #171c14;
+    background-image: radial-gradient(#73824d30 1px, transparent 1px);
+    background-size: 14px 14px;
     color: var(--text);
     text-align: left;
     font: inherit;
+    isolation: isolate;
+    overflow: hidden;
+    cursor: pointer;
 }
 .avatar-upload-dropzone:hover,
 .avatar-upload-dropzone.is-dragging {
     border-color: var(--yellow);
-    background: #ffd21f0b;
-    box-shadow: inset 0 0 25px #ffd21f04;
+    background-color: #232717;
+    box-shadow: inset 0 0 45px #ffd21f09;
+}
+.avatar-upload-layers {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.avatar-upload-layers span {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    width: 58px;
+    height: 62px;
+    border: 1px solid #79814c40;
+    border-radius: 14px;
+    background: #242b1b;
+    transform: translateY(-50%) rotate(-14deg);
+}
+.avatar-upload-layers span + span {
+    transform: translateY(-50%) rotate(10deg);
+    background: #1c2317;
 }
 .avatar-upload-dropzone:focus-visible,
 .avatar-upload-field:focus-within .avatar-upload-dropzone {
@@ -43,31 +69,55 @@
 .avatar-upload-icon {
     display: grid;
     place-items: center;
-    width: 43px;
-    height: 43px;
+    position: relative;
+    width: 58px;
+    height: 62px;
     flex: none;
     border: 1px solid #ffd21f40;
     border-radius: 12px;
     color: var(--yellow);
-    background: #ffd21f08;
-    font-size: 27px;
+    background: #202818;
+    box-shadow: 0 8px 18px #0004;
+    overflow: hidden;
+}
+.avatar-upload-icon svg {
+    width: 25px;
+    height: 25px;
+}
+.avatar-upload-icon img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.avatar-upload-copy {
+    min-width: 0;
 }
 .avatar-upload-copy strong {
     display: block;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 600;
 }
 .avatar-upload-copy small {
     display: block;
     margin-top: 7px;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 13px;
+}
+.avatar-upload-types {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.5;
 }
 .avatar-upload-file {
     display: block;
     margin-top: 9px;
     color: #cbd6b5;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 1.8;
     overflow-wrap: anywhere;
@@ -83,24 +133,50 @@ html[data-presentation-motion='full'] .avatar-upload-dropzone {
         box-shadow 0.2s;
 }
 html[data-presentation-motion='full'] .avatar-upload-icon {
-    transition: transform 0.2s;
+    transition: transform 240ms ease;
 }
-html[data-presentation-motion='full'] .avatar-upload-dropzone.is-dragging .avatar-upload-icon {
-    transform: translateY(-4px) rotate(-5deg);
+html[data-presentation-motion='full'] .avatar-upload-layers span {
+    transition: transform 240ms ease;
+}
+html[data-presentation-motion='full']
+    .avatar-upload-dropzone:is(:hover, .is-dragging)
+    .avatar-upload-icon {
+    transform: translateY(-6px) rotate(-3deg);
+}
+html[data-presentation-motion='full']
+    .avatar-upload-dropzone:is(:hover, .is-dragging)
+    .avatar-upload-layers
+    span {
+    transform: translateY(-50%) rotate(-21deg);
+}
+html[data-presentation-motion='full']
+    .avatar-upload-dropzone:is(:hover, .is-dragging)
+    .avatar-upload-layers
+    span
+    + span {
+    transform: translateY(-50%) rotate(18deg);
+}
+.avatar-upload-dropzone.has-photo .avatar-upload-icon {
+    border-color: #9bc87888;
 }
 @media (max-width: 560px) {
     .photo-editor {
         align-items: start;
+        flex-direction: column;
+    }
+    .photo-editor > div {
+        width: 100%;
     }
     .avatar-upload-dropzone {
-        padding: 14px 10px;
-        gap: 9px;
+        min-height: 150px;
+        padding: 18px;
+        gap: 16px;
     }
-    .avatar-upload-copy strong {
-        font-size: 11px;
+    .avatar-upload-layers span {
+        left: 18px;
     }
     .avatar-upload-icon {
-        width: 35px;
-        height: 35px;
+        width: 58px;
+        height: 62px;
     }
 }

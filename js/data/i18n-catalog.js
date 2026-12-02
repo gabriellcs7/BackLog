@@ -1183,29 +1183,43 @@ Object.assign(window.BacklogPortuguese, {
     'Current version': 'Versão atual',
     'The first version and today’s BackLog.': 'A primeira versão e o BackLog de hoje.',
     'Drag the divider to compare.': 'Arraste o divisor para comparar.',
-    'Compare the first version with the current interface.': 'Compare a primeira versão com a interface atual.',
-    'First version on the left, current version on the right.': 'Primeira versão à esquerda, versão atual à direita.',
-    'Screenshots from the first saved version and November 2026.': 'Capturas da primeira versão salva e de novembro de 2026.',
-    'The original screenshot uses the fonts available offline.': 'A captura original usa as fontes disponíveis sem internet.',
-    'How BackLog changed': 'Como o BackLog mudou'
+    'Compare the first version with the current interface.':
+        'Compare a primeira versão com a interface atual.',
+    'First version on the left, current version on the right.':
+        'Primeira versão à esquerda, versão atual à direita.',
+    'Screenshots from the first saved version and November 2026.':
+        'Capturas da primeira versão salva e de novembro de 2026.',
+    'The original screenshot uses the fonts available offline.':
+        'A captura original usa as fontes disponíveis sem internet.',
+    'How BackLog changed': 'Como o BackLog mudou',
 });
 
 Object.assign(window.BacklogPortuguese, {
- 'I liked this game':'Gostei deste jogo',
- 'Shows a heart with your review.':'Mostra um coração junto da sua review.',
- 'This player liked this game.':'Esta pessoa gostou deste jogo.',
- 'Game hearts need the latest database update. Your draft is still here.':'Os corações nos jogos precisam da atualização mais recente do banco de dados. Seu rascunho continua aqui.'
+    'I liked this game': 'Gostei deste jogo',
+    'Shows a heart with your review.': 'Mostra um coração junto da sua review.',
+    'This player liked this game.': 'Esta pessoa gostou deste jogo.',
+    'Game hearts need the latest database update. Your draft is still here.':
+        'Os corações nos jogos precisam da atualização mais recente do banco de dados. Seu rascunho continua aqui.',
 });
 
 Object.assign(window.BacklogPortuguese, {
- 'Interactive creator badge.':'Crachá interativo do criador.',
- 'Creator badge with Gabriel’s photo.':'Crachá do criador com a foto de Gabriel.',
- 'Drag to move · click to flip':'Arraste para mover · clique para virar',
- 'Flip badge':'Virar crachá',
- 'Reset position':'Redefinir posição'
+    'Interactive creator badge.': 'Crachá interativo do criador.',
+    'Creator badge with Gabriel’s photo.': 'Crachá do criador com a foto de Gabriel.',
+    'Drag to move · click to flip': 'Arraste para mover · clique para virar',
+    'Flip badge': 'Virar crachá',
+    'Reset position': 'Redefinir posição',
 });
 
 Object.assign(window.BacklogPortuguese, {
- 'The creator badge is adapted from React Bits and rendered with Three.js.':'O crachá do criador foi adaptado do React Bits e usa Three.js para a renderização.',
- 'Component license':'Licença do componente'
+    'The creator badge is adapted from React Bits and rendered with Three.js.':
+        'O crachá do criador foi adaptado do React Bits e usa Three.js para a renderização.',
+    'Component license': 'Licença do componente',
+});
+
+Object.assign(window.BacklogPortuguese, {
+    'JPG, PNG or WebP · up to 5 MB': 'JPG, PNG ou WebP · até 5 MB',
+    'Photo ready for your profile': 'Foto pronta para o seu perfil',
+    'Choose another photo': 'Escolher outra foto',
+    'Saving…': 'Salvando…',
+    Saved: 'Salvo',
 });

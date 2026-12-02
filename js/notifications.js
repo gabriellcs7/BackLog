@@ -47,6 +47,15 @@
     const status = el('p', 'notifications-status');
     status.setAttribute('role', 'status');
     const list = el('div', 'notification-items');
+    const scrollRegion = el('div', 'notification-scroll-region'),
+        topEdge = el('div', 'notification-scroll-edge notification-scroll-edge-top'),
+        bottomEdge = el('div', 'notification-scroll-edge notification-scroll-edge-bottom');
+    for (const edge of [topEdge, bottomEdge]) {
+        edge.setAttribute('aria-hidden', 'true');
+        edge.hidden = true;
+        for (let layer = 0; layer < 4; layer++) edge.append(el('span'));
+    }
+    scrollRegion.append(list, topEdge, bottomEdge);
     const footer = el('div', 'notifications-footer'),
         activity = el('a', '', 'View all activity →'),
         refresh = el('button', '', 'Refresh');
@@ -54,7 +63,7 @@
     refresh.type = 'button';
     const note = el('small');
     footer.append(activity, refresh, note);
-    panel.append(heading, tabs, status, list, footer);
+    panel.append(heading, tabs, status, scrollRegion, footer);
     document.body.append(panel);
     const live = el('span', 'visually-hidden');
     live.setAttribute('aria-live', 'polite');
@@ -70,6 +79,22 @@
         persistent = true,
         opened = false,
         announced = -1;
+    let edgeFrame = 0;
+    function updateEdges() {
+        edgeFrame = 0;
+        const overflow = list.scrollHeight - list.clientHeight;
+        const enabled =
+            opened &&
+            !panel.classList.contains('is-short') &&
+            Boolean(list.querySelector('.notification-row')) &&
+            overflow > 2;
+        topEdge.hidden = !enabled || list.scrollTop <= 2;
+        bottomEdge.hidden = !enabled || list.scrollTop >= overflow - 2;
+    }
+    function scheduleEdges() {
+        if (!edgeFrame) edgeFrame = requestAnimationFrame(updateEdges);
+    }
+    list.addEventListener('scroll', scheduleEdges, { passive: true });
     const key = (id) => 'backlog:notifications-read:' + id,
         token = (event) => event.id + '@' + event.created_at;
     function readStorage() {
@@ -109,11 +134,19 @@
                 Math.min(innerWidth - panel.offsetWidth - 12, rect.right - panel.offsetWidth)
             ) + 'px';
         panel.style.top = Math.max(12, rect.bottom + 10) + 'px';
+        // Mantém cabeçalho, filtros e rodapé nítidos; só a lista rola.
+        const available = Math.max(150, innerHeight - rect.bottom - 24),
+            chromeHeight = panel.scrollHeight - scrollRegion.offsetHeight,
+            short = available < chromeHeight + 96;
+        panel.classList.toggle('is-short', short);
+        list.style.maxHeight = short ? 'none' : Math.min(360, available - chromeHeight - 2) + 'px';
+        scheduleEdges();
     }
     function close(focus = false) {
         opened = false;
         if (native && panel.matches(':popover-open')) panel.hidePopover();
         panel.hidden = true;
+        topEdge.hidden = bottomEdge.hidden = true;
         bell.setAttribute('aria-expanded', 'false');
         if (focus) bell.focus();
     }
@@ -379,10 +412,12 @@
     });
     allTab.addEventListener('click', () => {
         filter = 'all';
+        list.scrollTop = 0;
         render();
     });
     unreadTab.addEventListener('click', () => {
         filter = 'unread';
+        list.scrollTop = 0;
         render();
     });
     refresh.addEventListener('click', () => load());
@@ -417,6 +452,12 @@
         }
     });
     window.addEventListener('backlog-preferences-change', render);
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(() => {
+            if (opened) position();
+        });
+        for (const node of [heading, tabs, status, list, footer]) observer.observe(node);
+    }
     function maybeRefresh() {
         if (!document.hidden && account.user && !account.loading && Date.now() - last > 60000)
             load();

@@ -48,7 +48,7 @@
     z-index: 150;
     margin: 0;
     padding: 0;
-    overflow: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
     border: 1px solid #ffffff26;
     border-radius: 16px;
@@ -105,6 +105,62 @@
 }
 .notification-items {
     padding: 0 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 56px;
+    scrollbar-width: thin;
+    scrollbar-color: #66714d transparent;
+}
+.notification-scroll-region {
+    position: relative;
+    isolation: isolate;
+}
+.notification-scroll-edge {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: min(56px, 30%);
+    pointer-events: none;
+    background: linear-gradient(transparent, #1b211733);
+}
+.notification-scroll-edge[hidden] {
+    display: none;
+}
+.notification-scroll-edge-top {
+    top: 0;
+    bottom: auto;
+    transform: rotate(180deg);
+}
+.notification-scroll-edge span {
+    position: absolute;
+    inset: auto 0 0;
+    height: 100%;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    -webkit-mask-image: linear-gradient(transparent, #000);
+    mask-image: linear-gradient(transparent, #000);
+}
+.notification-scroll-edge span:nth-child(2) {
+    height: 75%;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+.notification-scroll-edge span:nth-child(3) {
+    height: 50%;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.notification-scroll-edge span:nth-child(4) {
+    height: 25%;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+.notifications-panel.is-short {
+    overflow-y: auto;
+}
+.notifications-panel.is-short .notification-items {
+    overflow: visible;
 }
 .notification-row {
     position: relative;

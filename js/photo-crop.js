@@ -30,7 +30,50 @@
                 zoom.max = '3';
                 zoom.step = '.01';
                 zoom.value = '1';
-                label.append(zoom);
+                zoom.id = 'photo-crop-zoom';
+                label.htmlFor = zoom.id;
+                const zoomValue = el('output', 'photo-zoom-value', '1.00×'),
+                    zoomHeading = el('div', 'photo-zoom-heading'),
+                    zoomControl = el('div', 'photo-zoom-control'),
+                    zoomRail = el('div', 'photo-zoom-rail');
+                zoomValue.htmlFor = zoom.id;
+                zoomHeading.append(label, zoomValue);
+                zoomRail.append(zoom);
+                const minus = el('span', '', '−'),
+                    plus = el('span', '', '+');
+                minus.setAttribute('aria-hidden', 'true');
+                plus.setAttribute('aria-hidden', 'true');
+                zoomControl.append(minus, zoomRail, plus);
+                let zoomDrag = null;
+                const motionReduced = () =>
+                    window.BacklogMotion?.matches ??
+                    matchMedia('(prefers-reduced-motion: reduce)').matches;
+                function releaseZoom() {
+                    zoomDrag = null;
+                    zoomRail.classList.remove('is-dragging');
+                    zoomRail.style.setProperty('--zoom-stretch', '0px');
+                    zoomRail.style.setProperty('--zoom-scale', '1');
+                }
+                zoom.addEventListener('pointerdown', () => {
+                    zoomDrag = zoom.getBoundingClientRect();
+                    zoomRail.classList.add('is-dragging');
+                });
+                zoom.addEventListener('pointermove', (event) => {
+                    if (!zoomDrag || motionReduced()) return;
+                    const beyond =
+                        event.clientX < zoomDrag.left
+                            ? event.clientX - zoomDrag.left
+                            : event.clientX > zoomDrag.right
+                              ? event.clientX - zoomDrag.right
+                              : 0;
+                    zoomRail.style.setProperty(
+                        '--zoom-stretch',
+                        Math.max(-18, Math.min(18, beyond * 0.22)) + 'px'
+                    );
+                    zoomRail.style.setProperty('--zoom-scale', beyond ? '1.18' : '1.08');
+                });
+                for (const event of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'])
+                    zoom.addEventListener(event, releaseZoom);
                 const feedback = el('p', 'social-feedback');
                 feedback.setAttribute('role', 'status');
                 const actions = el('div', 'social-actions'),
@@ -39,7 +82,7 @@
                     reset = el('button', 'social-button social-button-quiet', 'Center');
                 for (const b of [apply, cancel, reset]) b.type = 'button';
                 actions.append(apply, cancel, reset);
-                dialog.append(title, help, canvas, label, feedback, actions);
+                dialog.append(title, help, canvas, zoomHeading, zoomControl, feedback, actions);
                 document.body.append(dialog);
                 let x = 0,
                     y = 0,
@@ -48,6 +91,13 @@
                 const ctx = canvas.getContext('2d'),
                     base = Math.max(384 / image.width, 384 / image.height);
                 function draw() {
+                    const locale = window.BacklogI18n?.locale || 'en';
+                    zoomValue.textContent =
+                        Number(zoom.value).toLocaleString(locale, {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2,
+                        }) + '×';
+                    zoomRail.style.setProperty('--zoom-fill', (Number(zoom.value) - 1) * 50 + '%');
                     const scale = base * Number(zoom.value),
                         w = image.width * scale,
                         h = image.height * scale;
@@ -68,6 +118,7 @@
                 reset.addEventListener('click', () => {
                     x = y = 0;
                     zoom.value = '1';
+                    releaseZoom();
                     draw();
                 });
                 canvas.addEventListener('pointerdown', (e) => {

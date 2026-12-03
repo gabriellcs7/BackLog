@@ -14,6 +14,9 @@
         connectionKind = 'followers',
         connectionOffset = 0;
     const feedback = $('follow-feedback');
+    window.addEventListener('backlog-follow-change', () => {
+        if (profile) render(profile, profile.id === account.user?.id || profile.id === 'local');
+    });
     function preview(value) {
         $('photo-preview').replaceChildren(...ui.avatar(value).childNodes);
     }

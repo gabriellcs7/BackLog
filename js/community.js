@@ -30,6 +30,15 @@
         }
     }
     window.BacklogCommunity = Object.freeze({
+        async profilePreview(id) {
+            return check(
+                await (await client())
+                    .from('profiles')
+                    .select('id,display_name,bio,avatar_path,banner_game_id')
+                    .eq('id', id)
+                    .maybeSingle()
+            );
+        },
         async feed(gameId, offset = 0) {
             const api = await client();
             let result = await api.rpc('review_feed_v2', { game_key: gameId, page_offset: offset });

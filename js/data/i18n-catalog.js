@@ -1223,3 +1223,12 @@ Object.assign(window.BacklogPortuguese, {
     'Saving…': 'Salvando…',
     Saved: 'Salvo',
 });
+
+Object.assign(window.BacklogPortuguese, {
+    'Player preview': 'Prévia do perfil',
+    'View profile': 'Ver perfil',
+    'Loading profile…': 'Carregando perfil…',
+    'Could not load this profile.': 'Não foi possível carregar este perfil.',
+    'Could not update follow status. Please try again.':
+        'Não foi possível atualizar quem você segue. Tente novamente.',
+});

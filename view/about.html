@@ -46,6 +46,7 @@
         <link rel="stylesheet" href="../css/about-stickers.css?v=20261130-restored-1" />
         <link rel="stylesheet" href="../css/notification-specular.css?v=20261130-restored-1" />
         <link rel="stylesheet" href="../css/technology-loop.css?v=20261203-1" />
+        <link rel="stylesheet" href="../css/project-scroll-stack.css?v=20261203-1" />
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -137,33 +138,63 @@
                     >
                 </div>
             </header>
-            <section class="project-feature-grid" aria-label="BackLog features">
-                <article class="project-card insight-card">
-                    <span class="project-card-icon" aria-hidden="true">☆</span>
-                    <h2>Diary and reviews</h2>
-                    <p>
-                        Choose a diary date for each review. Format your text and rate games in
-                        half-star steps.
-                    </p>
-                    <a href="diary.html">Open your diary ↗</a>
+            <section class="project-feature-stack" aria-label="BackLog features">
+                <article class="project-card insight-card" style="--feature-index:0">
+                    <div class="project-feature-copy">
+                        <h2>Catalog and discovery</h2>
+                        <p>
+                            Browse 100 games or try Discover to find titles outside your collection.
+                            You can compare ratings with friends.
+                        </p>
+                        <a href="discover.html">Try Discover ↗</a>
+                    </div>
+                    <img
+                        class="project-feature-art"
+                        src="../imagens/capas/catalogo/minecraft.webp"
+                        alt=""
+                        width="125"
+                        height="188"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </article>
-                <article class="project-card insight-card">
-                    <span class="project-card-icon" aria-hidden="true">▤</span>
-                    <h2>Custom lists and favorites</h2>
-                    <p>
-                        Sort your games by status and create lists, with or without a ranking. Your
-                        profile has room for four favorites.
-                    </p>
-                    <a href="profile.html">Visit your profile ↗</a>
+                <article class="project-card insight-card" style="--feature-index:1">
+                    <div class="project-feature-copy">
+                        <h2>Diary and reviews</h2>
+                        <p>
+                            Choose a diary date for each review. Format your text and rate games in
+                            half-star steps.
+                        </p>
+                        <a href="diary.html">Open your diary ↗</a>
+                    </div>
+                    <img
+                        class="project-feature-art"
+                        src="../imagens/capas/catalogo/hollow-knight.webp"
+                        alt=""
+                        width="125"
+                        height="188"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </article>
-                <article class="project-card insight-card">
-                    <span class="project-card-icon" aria-hidden="true">↗</span>
-                    <h2>Catalog and discovery</h2>
-                    <p>
-                        Browse 100 games or try Discover to find titles outside your collection. You
-                        can compare ratings with friends.
-                    </p>
-                    <a href="discover.html">Try Discover ↗</a>
+                <article class="project-card insight-card" style="--feature-index:2">
+                    <div class="project-feature-copy">
+                        <h2>Custom lists and favorites</h2>
+                        <p>
+                            Sort your games by status and create lists, with or without a ranking.
+                            Your profile has room for four favorites.
+                        </p>
+                        <a href="profile.html">Visit your profile ↗</a>
+                    </div>
+                    <img
+                        class="project-feature-art"
+                        src="../imagens/capas/catalogo/grand-theft-auto-v.webp"
+                        alt=""
+                        width="125"
+                        height="188"
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </article>
             </section>
             <section class="story-scroll" aria-labelledby="story-title">
@@ -582,5 +613,6 @@
         <script src="../js/about-stickers.js?v=20261130-restored-1" defer></script>
         <script src="../js/notification-specular.js?v=20261130-restored-1" defer></script>
         <script src="../js/technology-loop.js?v=20261203-1" defer></script>
+        <script src="../js/project-scroll-stack.js?v=20261203-1" defer></script>
     </body>
 </html>

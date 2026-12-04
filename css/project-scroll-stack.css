@@ -1,0 +1,102 @@
+/* Os três recursos existentes se empilham na rolagem normal da página. */
+.project-feature-stack {
+    position: relative;
+    padding-bottom: 14px;
+    margin-bottom: 36px;
+}
+.project-feature-stack .project-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    min-height: 310px;
+    margin: 0 0 74px;
+    padding: 34px 42px;
+    border-color: #5b6841;
+    background: linear-gradient(120deg, #232d1a, #181e14);
+    box-shadow: 0 15px 35px #0005;
+    --feature-top: calc(112px + var(--feature-index, 0) * 18px);
+    transform-origin: center top;
+}
+.project-feature-stack .project-card:last-child {
+    margin-bottom: 0;
+}
+.project-feature-stack[data-stacking='true'] .project-card {
+    position: sticky;
+    top: var(--feature-top);
+    z-index: calc(1 + var(--feature-index, 0));
+    transform: scale(var(--feature-scale, 1));
+    filter: brightness(var(--feature-brightness, 1));
+}
+.project-feature-copy {
+    max-width: 560px;
+    min-width: 0;
+}
+.project-feature-stack .project-card h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+    margin: 0 0 18px;
+}
+.project-feature-stack .project-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 24px;
+    color: #b7c3a5;
+}
+.project-feature-copy > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 13px;
+    color: var(--yellow);
+}
+.project-feature-art {
+    width: 125px;
+    height: auto;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 8px;
+    rotate: 5deg;
+    flex: none;
+    box-shadow: 0 12px 28px #0006;
+}
+@media (max-width: 800px) {
+    .project-feature-stack .project-card {
+        --feature-top: calc(146px + var(--feature-index, 0) * 14px);
+        padding: 28px;
+        gap: 24px;
+    }
+    .project-feature-art {
+        width: 100px;
+    }
+}
+@media (max-width: 560px) {
+    .project-feature-stack .project-card {
+        min-height: 330px;
+        padding: 24px 20px;
+        gap: 18px;
+        margin-bottom: 50px;
+    }
+    .project-feature-stack .project-card:last-child {
+        margin-bottom: 0;
+    }
+    .project-feature-stack .project-card h2 {
+        font-size: 24px;
+    }
+    .project-feature-stack .project-card p {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 14px;
+    }
+    .project-feature-art {
+        width: 72px;
+        border-radius: 6px;
+    }
+}
+html[data-presentation-motion='reduced'] .project-feature-stack .project-card {
+    position: relative;
+    top: auto;
+    transform: none;
+    filter: none;
+}

@@ -1,0 +1,98 @@
+/* Logos locais, com uma única lista acessível e repetição apenas decorativa. */
+.project-technology-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.project-technology-heading h2 {
+    margin: 0;
+}
+.project-tech-logos {
+    margin-top: 26px;
+}
+.project-logo-window {
+    padding: 24px 0;
+}
+.project-logo-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px 42px;
+}
+.project-logo-item {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 14px;
+    color: #d0d6c6;
+}
+.project-logo-item img {
+    width: 35px;
+    height: 35px;
+    flex: none;
+    object-fit: contain;
+    filter: invert(1);
+    opacity: 0.85;
+}
+.project-logo-item strong {
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+.project-tech-logos.has-loop:not(.is-static) .project-logo-window {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.project-tech-logos.has-loop:not(.is-static) .project-logo-track {
+    width: max-content;
+    display: flex;
+    animation: project-technology-loop 26s linear infinite;
+    animation-play-state: paused;
+}
+.project-tech-logos.has-loop:not(.is-static) .project-logo-group {
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    flex: none;
+    min-width: var(--technology-width);
+    gap: 52px;
+    padding-right: 52px;
+}
+.project-tech-logos[data-logo-playing='true']:not(.is-static) .project-logo-track {
+    animation-play-state: running;
+}
+.project-tech-logos.has-loop .project-logo-window:hover .project-logo-track,
+.project-tech-logos.has-loop .project-logo-window:focus-within .project-logo-track {
+    animation-play-state: paused;
+}
+.project-tech-logos.is-static .project-logo-copy {
+    display: none;
+}
+#technology-loop-toggle {
+    font-size: 12px;
+    min-height: 40px;
+}
+@keyframes project-technology-loop {
+    to {
+        transform: translateX(-50%);
+    }
+}
+@media (max-width: 600px) {
+    .project-technology-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .project-logo-item {
+        gap: 10px;
+    }
+    .project-logo-item strong {
+        font-size: 19px;
+    }
+    .project-tech-logos.has-loop:not(.is-static) .project-logo-group {
+        gap: 35px;
+        padding-right: 35px;
+    }
+}

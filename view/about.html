@@ -45,6 +45,7 @@
         <link rel="stylesheet" href="../css/game-hearts.css?v=20261130-restored-1" />
         <link rel="stylesheet" href="../css/about-stickers.css?v=20261130-restored-1" />
         <link rel="stylesheet" href="../css/notification-specular.css?v=20261130-restored-1" />
+        <link rel="stylesheet" href="../css/technology-loop.css?v=20261203-1" />
     </head>
     <body>
         <a class="skip-link" href="#main">Skip to content</a>
@@ -406,14 +407,70 @@
                 </div>
             </section>
             <section class="project-stack">
-                <h2>Technology stack</h2>
+                <div class="project-technology-heading">
+                    <h2>Technology stack</h2>
+                    <button
+                        type="button"
+                        class="social-button"
+                        id="technology-loop-toggle"
+                        aria-pressed="false"
+                        hidden
+                    >
+                        Pause animation
+                    </button>
+                </div>
                 <p>
                     The project uses HTML, CSS and JavaScript, with a Python local server and
                     optional online accounts through Supabase.
                 </p>
-                <div class="project-tags" data-no-translate>
-                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span
-                    ><span>Supabase</span>
+                <div class="project-tech-logos">
+                    <div class="project-logo-window">
+                        <div class="project-logo-track">
+                            <div class="project-logo-group" data-no-translate>
+                                <span class="project-logo-item"
+                                    ><img
+                                        src="../imagens/ui/technologies/html5.svg"
+                                        alt=""
+                                        width="35"
+                                        height="35"
+                                        loading="lazy"
+                                    /><strong>HTML</strong></span
+                                ><span class="project-logo-item"
+                                    ><img
+                                        src="../imagens/ui/technologies/css3.svg"
+                                        alt=""
+                                        width="35"
+                                        height="35"
+                                        loading="lazy"
+                                    /><strong>CSS</strong></span
+                                ><span class="project-logo-item"
+                                    ><img
+                                        src="../imagens/ui/technologies/javascript.svg"
+                                        alt=""
+                                        width="35"
+                                        height="35"
+                                        loading="lazy"
+                                    /><strong>JavaScript</strong></span
+                                ><span class="project-logo-item"
+                                    ><img
+                                        src="../imagens/ui/technologies/python.svg"
+                                        alt=""
+                                        width="35"
+                                        height="35"
+                                        loading="lazy"
+                                    /><strong>Python</strong></span
+                                ><span class="project-logo-item"
+                                    ><img
+                                        src="../imagens/ui/technologies/supabase.svg"
+                                        alt=""
+                                        width="35"
+                                        height="35"
+                                        loading="lazy"
+                                    /><strong>Supabase</strong></span
+                                >
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
         </main>
@@ -524,5 +581,6 @@
         <script src="../js/mobile-dock.js?v=20261130-restored-1" defer></script>
         <script src="../js/about-stickers.js?v=20261130-restored-1" defer></script>
         <script src="../js/notification-specular.js?v=20261130-restored-1" defer></script>
+        <script src="../js/technology-loop.js?v=20261203-1" defer></script>
     </body>
 </html>
